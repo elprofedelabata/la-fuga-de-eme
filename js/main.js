@@ -1042,12 +1042,15 @@ function dibujarExplicacion(c, w) {
     }
   }
   if (ex.tipo === 'medida' || ex.tipo === 'medidaDoble') {
-    // cotas de lo que miden los huecos de suelo: una por casilla, o una sola para la pieza doble
-    const cols = columnas();
-    const xs = Object.keys(NIVEL.huecos).filter((cs) => NIVEL.huecos[cs] === 'suelo').map((cs) => ((Number(cs) - 1) % cols) * 3);
+    // cotas de lo que miden en horizontal los huecos de unas formas (los de suelo, si no se dice):
+    // una por columna, o una sola de punta a punta (`medidaDoble`, para la pieza doble)
+    const cols = columnas(), formas = ex.formas ?? ['suelo'];
+    const xs = [...new Set(Object.keys(NIVEL.huecos).filter((cs) => formas.includes(NIVEL.huecos[cs]))
+      .map((cs) => ((Number(cs) - 1) % cols) * 3))].sort((a, b) => a - b);
     const tramos = ex.tipo === 'medida' ? xs.map((x) => [x, x + 3]) : [[Math.min(...xs), Math.max(...xs) + 3]];
-    // (la cota va por encima del bocadillo de Eme, con líneas de referencia hasta el suelo)
-    const suelo = NIVEL.suelo ?? 0.5, h = Math.min(altoTablero() - 0.8, NIVEL.energia + 2);
+    // (la cota va por encima del bocadillo de Eme, o a la altura que diga la frase, con líneas de
+    // referencia hasta el suelo)
+    const suelo = NIVEL.suelo ?? 0.5, h = ex.alto ?? Math.min(altoTablero() - 0.8, NIVEL.energia + 2);
     tramos.forEach(([a, b], i) => {
       const ap = aparece(0.2 + 0.4 * i, 0.4);
       if (ap <= 0) return;
@@ -1339,6 +1342,7 @@ function charlar(frases, alTerminar) {
     if (f.anim === 'enunciado') mostrarEnunciado(); else ocultarEnunciado();
     const dibujo = { julitos: 'julitos', total: 'total', eme: 'eme', medida: 'medida', medidaDoble: 'medidaDoble' }[f.anim];
     if (dibujo !== estado.explica?.tipo) estado.explica = dibujo ? { tipo: dibujo, t0: reloj } : null;
+    if (estado.explica) Object.assign(estado.explica, { formas: f.medir, alto: f.altoCota });   // (las cotas: qué medir y a qué altura)
     estado.cara = { expr: f.expr ?? 'idle', px: f.px ?? 0.3, py: f.py ?? 0.3 };
     estado.huecosEnFoco = !!f.zonas?.includes('huecos');   // los huecos laten mientras se habla de ellos
     mostrarFoco(() => (f.zonas ?? []).flatMap(zona));

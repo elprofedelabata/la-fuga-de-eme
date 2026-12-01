@@ -424,6 +424,51 @@ export const NIVELES = {
       { id: 'suelo-doble-madera', forma: 'suelo', doble: 'h', material: 'madera', mu: 0.25, nombre: ['Suelo doble', 'de madera'] },
     ],
   },
+
+  // Rozamiento en cuestas. En una rampa, W = μ · m · g · cos θ · L, y cos θ · L es lo que se
+  // avanza en horizontal: W = μ · m · g · d, como en el llano. La bajada doble cae 2,75 m pero
+  // solo avanza 1,5 m: roza lo mismo que 1,5 m de suelo. Eme sale casi del suelo (donde acabó el
+  // 12) y una escalera mecánica lo sube; luego baja por la cuesta, pasa la colina y sube a la meta.
+  13: {
+    numero: 13,
+    titulo: 'Da igual la cuesta',
+    frase: '¿Rozará más una bajada larga que una corta?',
+    unidades: { m: 1.0, g: 9.8, cuadrito: 0.5 },
+    enunciado: {
+      problema: '7.13',
+      texto: 'Un bloque de masa <i>m</i> = 1,0 kg parte del reposo a 0,25 m de altura. Una escalera mecánica lo sube '
+        + 'hasta 2,75 m; luego baja por una rampa con rozamiento, pasa una colina y vuelve a subir hasta la bandera, a 2,75 m. '
+        + 'Cada pieza ocupa 1,5 m en horizontal. ¿Qué piezas hay que poner? Dato: <i>g</i> = 9,8 m/s².',
+    },
+    columnas: 5,
+    trazado: 'ascenso',
+    suelo: 0.25,           // el fondo (0,125 m)
+    alto: 5.5,             // la escalera sube hasta 2,75 m
+    cima: 2.5,             // la cima de la colina, a 1,25 m
+    energia: 0.5,          // empieza donde acabó el nivel 12: a 0,25 m (2,45 J)
+    salidaX: 1.0,
+    meta: { altura: 5.5, bandera: 14.55 },   // 2,75 m: 26,95 J
+    // Solución única: escalera de +39,2 J (sale con 41,65 J), bajada doble de asfalto
+    // (μ = 0,4: 5,88 J) y colina de arena (μ = 0,6: 8,82 J): 41,65 − 5,88 − 8,82 = 26,95 J.
+    // De las otras, unas no llegan (con la escalera de +29,4 J) y otras se pasan.
+    huecos: { 7: 'escalera', 12: 'escalera', 8: 'bajada', 13: 'bajada', 14: 'colina' },
+    charla: [
+      { texto: '¡Una escalera mecánica! Me sube y me da los julios que dice su pegatina.', expr: 'win', zonas: ['pegatinas'], px: 0.2, py: 0.95 },
+      { texto: 'Lo difícil viene después: cuestas que rozan. En una rampa, W\u00a0=\u00a0μ\u00a0·\u00a0m\u00a0·\u00a0g\u00a0·\u00a0cos\u00a0θ\u00a0·\u00a0L, con L lo que mide la rampa…', expr: 'effort' },
+      { texto: '…pero cos θ · L es justo lo que avanzo en horizontal: d. ¡Así que W\u00a0=\u00a0μ\u00a0·\u00a0m\u00a0·\u00a0g\u00a0·\u00a0d, como en el llano!', anim: 'medida', medir: ['bajada', 'colina'], altoCota: 7.6, zonas: ['huecos'], expr: 'gulp', px: 0.9, py: -0.6 },
+      { texto: 'Da igual lo empinada que sea: la bajada doble cae 2,75 m, pero roza lo mismo que 1,5 m de suelo.', anim: 'medida', medir: ['bajada', 'colina'], altoCota: 7.6, zonas: ['huecos'], px: 0.9, py: -0.6 },
+      { texto: 'Salgo de 0,25 m y me tengo que parar a 2,75 m. ¡A calcular!', zonas: ['salida', 'meta', 'calculadora'], px: 0.95, py: 0.3 },
+    ],
+    piezas: [
+      { id: 'escalera-doble-6', forma: 'escalera', doble: 'v', material: 'escalera', gana: 6, nombre: ['Escalera doble', 'mecánica'] },
+      { id: 'escalera-doble-8', forma: 'escalera', doble: 'v', material: 'escalera', gana: 8, nombre: ['Escalera doble', 'mecánica'] },
+      { id: 'bajada-doble-hielo', forma: 'bajada', doble: 'v', material: 'hielo', mu: 0, nombre: ['Bajada doble', 'de hielo'] },
+      { id: 'bajada-doble-madera', forma: 'bajada', doble: 'v', material: 'madera', mu: 0.25, nombre: ['Bajada doble', 'de madera'] },
+      { id: 'bajada-doble-asfalto', forma: 'bajada', doble: 'v', material: 'asfalto', mu: 0.4, nombre: ['Bajada doble', 'de asfalto'] },
+      { id: 'colina-madera', forma: 'colina', material: 'madera', mu: 0.25, nombre: ['Colina', 'de madera'] },
+      { id: 'colina-arena', forma: 'colina', material: 'arena', mu: 0.6, nombre: ['Colina', 'de arena'] },
+    ],
+  },
 };
 
 /**

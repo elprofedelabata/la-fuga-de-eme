@@ -366,7 +366,7 @@ A partir de aquí, Eₚ = m·g·h con g = 9,8 y datos reales (masas, alturas, lo
 
 1. **«El cambio de moneda»** (11). Hecho: ver «Nivel 11» más abajo. La traducción directa del cuaderno: las pegatinas dicen cuántos julios quita cada pieza. EME vigila: «Compruebe sus unidades».
 2. **«Datos del problema»** (12). Hecho: ver «Nivel 12» más abajo. Rozamiento en llano con μ: W = μ·m·g·d. La pérdida ya depende de lo que mide el tramo.
-3. **«La rampa ya no come lo mismo»** (13). Rozamiento en cuestas: entra cos θ. Responde a la pregunta que dejó el cuaderno: «¿por qué la rampa de arena ya no quita 3?».
+3. **«Da igual la cuesta»** (13). Hecho: ver «Nivel 13» más abajo. Rozamiento en cuestas: W = μ·m·g·cos θ·L = μ·m·g·d, con d lo que se avanza en horizontal. La bajada larga y empinada roza lo mismo que el llano de la misma anchura.
 4. **«Muelle homologado»** (14). Muelles con ½·k·x². EME deja en la bandeja muelles «oficiales» que parecen ayudar pero no dan lo justo.
 5. **«El transportador del margen»** (15). Eme encuentra un transportador de ángulos: se desbloquean las **piezas giratorias** (cintas transportadoras a favor o en contra).
 6. **«La rata del margen»** (16). Ventiladores (con la rata como guiño), combinados con todo lo anterior.
@@ -432,6 +432,15 @@ En el libro, junto a «Quitar todas las piezas», hay un botón de **calculadora
 - **Piezas:** suelos de hielo (μ = 0: el hielo no roza, como en el cuaderno), madera (0,25) y asfalto (0,4); suelos dobles de hielo y de madera.
 - **Solución única:** el suelo doble de madera: 0,25 · 1,0 · 9,8 · 3,0 = 7,35 J. Ninguna pareja de suelos sencillos da 7,35 J: no hay dos de madera, y el asfalto tiene μ = 0,4 (no 0,5) para que hielo + asfalto tampoco.
 - **Charla** (la primera vez): qué es μ (las pegatinas), W = μ · m · g · d, una cota «d = 1,5 m» sobre cada casilla de suelo y luego una sola «d = 3,0 m» para la pieza doble («con la misma μ, ¡roza el doble!»), y la calculadora.
+
+### Nivel 13 · «Da igual la cuesta»
+
+- **Continuidad:** el 12 acaba a 0,25 m, casi en el suelo, y aquí hay que bajar cuestas. Así que Eme sale de ahí y una **escalera mecánica** (la del cuaderno, ahora en julios) lo sube primero.
+- **Tablero:** 5 × 3, trazado «ascenso»: caída corta, escalera doble (7 y 12) hasta 2,75 m, **bajada doble** en S (8 y 13) hasta el fondo, colina (14, cima a 1,25 m) y subida hasta la bandera, a **2,75 m** (26,95 J). Solo hay piezas dobles para la escalera y la bajada: así cada pieza ocupa justo una columna (d = 1,5 m).
+- **Piezas:** escaleras dobles de +29,4 J y +39,2 J; bajadas dobles de hielo (μ = 0), madera (0,25) y asfalto (0,4); colinas de madera (0,25) y arena (0,6).
+- **Solución única:** escalera de +39,2 J, bajada doble de asfalto (5,88 J) y colina de arena (8,82 J): 2,45 + 39,2 = 26,95 + 5,88 + 8,82. Con la escalera de +29,4 J casi nunca llega; con la de +39,2 J y otras piezas, se pasa.
+- **La lección:** la bajada doble cae 2,75 m, pero solo avanza 1,5 m en horizontal: roza lo mismo que 1,5 m de suelo. Quien multiplique por lo largo de la rampa se equivoca.
+- **Charla** (la primera vez): la escalera da los julios de su pegatina; W = μ · m · g · cos θ · L; «cos θ · L es lo que avanzo en horizontal: d» con una cota «d = 1,5 m» sobre la bajada y otra sobre la colina, arriba del tablero; y la meta. (Las cotas de la charla pueden medir cualquier forma de hueco y ponerse a la altura que diga la frase: `medir`, `altoCota`.)
 
 ### Mundo III · La pizarra (niveles 19 a 24): el giro
 
