@@ -349,6 +349,20 @@ Al terminar se vuelve al mapa: la tarjeta del **Mundo II se desbloquea** con un 
 
 Arco del personaje: **rival en todo el Mundo II**, haciendo lo posible por devolver a Eme al sitio donde «debe» estar (su problema), y **redención en la pizarra (Mundo III)**: ve la luz, ayuda a Eme a escapar y **se sacrifica dejándose borrar**.
 
+**Su herida: EME nunca se ha movido.** Es el bloque de los problemas de **estática**: «un bloque de masa M **permanece en reposo** sobre un plano inclinado…». Nunca ha deslizado, nunca ha tenido energía cinética, nunca ha salido de su página. Defiende las reglas con tanto celo porque es lo único que tiene, y Eme es justo lo que él no se atreve a ser.
+
+**Tres grietas en el Mundo II** (para que la redención se vea venir sin adivinarse):
+
+1. **La sospecha (nivel 16, en su charla).** Eme lee el enunciado del problema de EME, en la misma página: «…permanece en reposo». «¿Nunca te has movido?». EME no contesta, cambia de tema y su nota es seca: «Eso no es asunto suyo». Es la primera vez que no sabe qué decir.
+2. **El primer movimiento (nivel 17, «M contra m», en su charla).** En la carrera, EME baja a la par que Eme y llega exactamente igual de lejos: la masa se va en las cuentas. Mientras desliza, **EME sonríe** por primera vez en su vida, y se recompone en cuanto se da cuenta. Pierde la discusión, pero ha probado lo que es moverse.
+3. **Sin sitio (nivel 18, «El choque», con una escena).** El choque (inelástico: parte de la energía se va en calor) saca a EME de su problema: el recuadro del «Problema 7.3» se queda vacío, con el hueco punteado de su silueta. **EME ya no puede volver a su sitio**, igual que Eme.
+
+**El miedo (escena final del Mundo II).** Eme sale despedido del libro y cae en la bandeja de la tiza; EME salta detrás, furioso («¡Vuelve a tu problema!»), aunque ya no tiene problema al que volver. Al levantar la vista, los dos ven por primera vez el **borrador** y una nota en la esquina de la pizarra: «Al acabar la clase, borrar todo». EME se queda callado. Rótulo: «Mundo III · La pizarra».
+
+**El cierre (Mundo III).** EME no se redime de golpe: ya se ha movido, ya ha perdido su sitio y ya sabe lo del borrador. Cuando el borrador llega, **empuja a Eme fuera**: el único movimiento que decide él. Solo queda, muy tenue, la «M».
+
+Las grietas del 16 y el 17 van en las charlas de sus niveles; el choque del 18 y el final del mundo, en escenas como la llegada al libro.
+
 ### Mundo II · El libro de texto (niveles 11 a 18): números serios
 
 **Escena de entrada: «La llegada al libro»** (`js/llegada-libro.js`). Sigue justo donde acaba el final del cuaderno, en la página del libro, con el mismo reproductor (tocar para avanzar, «Saltar»):
@@ -370,10 +384,10 @@ A partir de aquí, Eₚ = m·g·h con g = 9,8 y datos reales (masas, alturas, lo
 4. **«Muelle homologado»** (14). Hecho: ver «Nivel 14» más abajo. Muelles con ½·k·x². EME deja en la bandeja muelles «homologados», de k enorme y casi sin comprimir, que no dan lo justo.
 5. **«Problema de repaso»** (15). Hecho: ver «Nivel 15» más abajo. Un nivel normal con lo que ya hay (μ en cuestas y escalera mecánica). (El transportador y las piezas giratorias quedan para más adelante.)
 6. **«La rata del margen»** (16). Ventiladores (con la rata como guiño), combinados con todo lo anterior.
-7. **«M contra m»** (17). EME echa una carrera para cortarle el paso. Nivel trampa: con mucha más masa, llega exactamente igual de lejos. «¡Imposible! ¡Yo peso mucho más!» — «La masa se va en las cuentas, primo». EME sale humillado y más decidido.
-8. **«El choque»** (18). Final del libro. EME bloquea la salida con su cuerpo y Eme tiene que usar un **choque** (momento lineal; en uno inelástico parte de la energía se va en calor) para apartarlo y saltar.
+7. **«M contra m»** (17). EME echa una carrera para cortarle el paso. Nivel trampa: con mucha más masa, llega exactamente igual de lejos. «¡Imposible! ¡Yo peso mucho más!» — «La masa se va en las cuentas, primo». EME sale humillado… y, por un instante, ha sonreído al deslizar (segunda grieta).
+8. **«El choque»** (18). Final del libro. EME bloquea la salida con su cuerpo y Eme tiene que usar un **choque** (momento lineal; en uno inelástico parte de la energía se va en calor) para apartarlo y saltar. El choque saca a EME de su problema: se queda sin sitio (tercera grieta).
 
-**Escena final del Mundo II.** Eme sale despedido del libro y aterriza en la bandeja de la tiza, al pie de la pizarra. EME, furioso, salta detrás: «¡Vuelve a tu problema!». Rótulo: «Mundo III · La pizarra».
+**Escena final del Mundo II.** Eme sale despedido del libro y aterriza en la bandeja de la tiza, al pie de la pizarra. EME, furioso, salta detrás: «¡Vuelve a tu problema!» (aunque él ya no tiene problema al que volver). Los dos ven por primera vez el borrador y la nota «Al acabar la clase, borrar todo»; EME se queda callado. Rótulo: «Mundo III · La pizarra».
 
 ### Unidades del libro
 
