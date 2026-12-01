@@ -429,8 +429,8 @@ En el libro, junto a «Quitar todas las piezas», hay un botón de **calculadora
 
 - **Datos:** m = 1,0 kg. Sale de 1,0 m (9,8 J), donde acabó el 11, y la bandera está a 0,25 m (2,45 J): hay que perder **7,35 J**. Solo rozan los suelos: las rampas son lisas.
 - **Tablero:** 4 × 2 (el nivel es bajito: con dos filas sobra menos tablero), trazado «larga» con el suelo a 0,125 m. Dos huecos de suelo seguidos (6 y 7), donde cabe un suelo doble.
-- **Piezas:** suelos de hielo (μ = 0,1), madera (0,25) y asfalto (0,5); suelos dobles de hielo y de madera.
-- **Solución única:** el suelo doble de madera: 0,25 · 1,0 · 9,8 · 3,0 = 7,35 J. Ninguna pareja de suelos sencillos da 7,35 J (no hay dos de madera).
+- **Piezas:** suelos de hielo (μ = 0: el hielo no roza, como en el cuaderno), madera (0,25) y asfalto (0,4); suelos dobles de hielo y de madera.
+- **Solución única:** el suelo doble de madera: 0,25 · 1,0 · 9,8 · 3,0 = 7,35 J. Ninguna pareja de suelos sencillos da 7,35 J: no hay dos de madera, y el asfalto tiene μ = 0,4 (no 0,5) para que hielo + asfalto tampoco.
 - **Charla** (la primera vez): qué es μ (las pegatinas), W = μ · m · g · d, una cota «d = 1,5 m» sobre cada casilla de suelo y luego una sola «d = 3,0 m» para la pieza doble («con la misma μ, ¡roza el doble!»), y la calculadora.
 
 ### Mundo III · La pizarra (niveles 19 a 24): el giro

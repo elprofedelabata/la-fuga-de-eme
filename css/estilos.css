@@ -225,6 +225,7 @@ button { font: inherit; color: inherit; }
 .pieza .pegatina.gana { background: #3C8D3C; }   /* da julitos */
 .pieza .pegatina.cero { background: #9a9a9a; }
 .pieza .pegatina.mu { background: #3d6a99; font-style: italic; }   /* el coeficiente de rozamiento (libro) */
+.pieza .pegatina.mu.cero { background: #9a9a9a; }   /* μ = 0: no roza */
 /* la calculadora del libro: un panel que flota abajo a la derecha, sin tapar el tablero */
 #btn-calculadora svg { stroke-width: 2; }
 #btn-calculadora svg path { stroke-width: 2.6; }

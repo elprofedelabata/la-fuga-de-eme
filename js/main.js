@@ -170,7 +170,7 @@ function crearBandeja() {
     b.append(cv);
     b.insertAdjacentHTML('beforeend',
       `<span class="n1">${p.nombre[0]}</span><span class="n2">${p.nombre[1]}</span>` +
-      `<span class="pegatina${p.gana != null ? ' gana' : ''}${p.mu != null ? ' mu' : (p.gana ?? pierde) ? '' : ' cero'}">${textoPegatina(p)}</span>`);
+      `<span class="pegatina${p.gana != null ? ' gana' : ''}${p.mu != null ? ` mu${p.mu ? '' : ' cero'}` : (p.gana ?? pierde) ? '' : ' cero'}">${textoPegatina(p)}</span>`);
     b.addEventListener('pointerdown', (e) => posibleArrastre(e, { pieza: p, desde: 'bandeja' }));
     b.addEventListener('click', () => { if (!suprimirClick) tocarPieza(p.id); });
     cont.append(b);

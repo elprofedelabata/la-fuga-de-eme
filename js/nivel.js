@@ -387,7 +387,8 @@ export const NIVELES = {
 
   // El rozamiento ya no viene hecho: cada superficie tiene su coeficiente μ y quita
   // W = μ · m · g · d, así que importa lo que mide la pieza. Solo rozan los suelos (las rampas
-  // son lisas). Hay que perder 7,35 J: lo hace el suelo doble de madera (μ = 0,25, d = 3,0 m).
+  // son lisas; el hielo, también: μ = 0). Hay que perder 7,35 J: lo hace el suelo doble de madera
+  // (μ = 0,25, d = 3,0 m). El asfalto tiene μ = 0,4 para que «hielo + asfalto» no dé lo mismo.
   12: {
     numero: 12,
     titulo: 'Datos del problema',
@@ -416,10 +417,10 @@ export const NIVELES = {
       { texto: 'Salgo de 1,0 m y me tengo que parar a 0,25 m. Para las cuentas, ahí tienes una calculadora.', zonas: ['salida', 'meta', 'calculadora'], px: 0.95, py: 0.3 },
     ],
     piezas: [
-      { id: 'suelo-hielo', forma: 'suelo', material: 'hielo', mu: 0.1, nombre: ['Suelo', 'de hielo'] },
+      { id: 'suelo-hielo', forma: 'suelo', material: 'hielo', mu: 0, nombre: ['Suelo', 'de hielo'] },
       { id: 'suelo-madera', forma: 'suelo', material: 'madera', mu: 0.25, nombre: ['Suelo', 'de madera'] },
-      { id: 'suelo-asfalto', forma: 'suelo', material: 'asfalto', mu: 0.5, nombre: ['Suelo', 'de asfalto'] },
-      { id: 'suelo-doble-hielo', forma: 'suelo', doble: 'h', material: 'hielo', mu: 0.1, nombre: ['Suelo doble', 'de hielo'] },
+      { id: 'suelo-asfalto', forma: 'suelo', material: 'asfalto', mu: 0.4, nombre: ['Suelo', 'de asfalto'] },
+      { id: 'suelo-doble-hielo', forma: 'suelo', doble: 'h', material: 'hielo', mu: 0, nombre: ['Suelo doble', 'de hielo'] },
       { id: 'suelo-doble-madera', forma: 'suelo', doble: 'h', material: 'madera', mu: 0.25, nombre: ['Suelo doble', 'de madera'] },
     ],
   },
