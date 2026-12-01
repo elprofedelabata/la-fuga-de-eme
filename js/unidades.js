@@ -5,7 +5,8 @@
 // niveles con `unidades: { m, g, cuadrito }`) se traduce a unidades de verdad:
 //   altura (m)   = cuadritos · cuadrito
 //   energía (J)  = julitos · m · g · cuadrito
-// Los números van con coma decimal y, como en los problemas, con al menos una cifra decimal.
+// Los números van con coma decimal y, como en los problemas, con al menos una cifra decimal (y
+// como mucho tres).
 
 import { NIVEL } from './nivel.js';
 
@@ -16,10 +17,10 @@ export const serio = (n = NIVEL) => !!n.unidades;
 export const julitoEnJ = (n = NIVEL) => (n.unidades ? n.unidades.m * n.unidades.g * n.unidades.cuadrito : 1);
 
 /**
- * Un número con coma: con al menos una cifra decimal y como mucho `max` (29,4 · 2,45 · 3,0).
- * El cero, sin decimales: 0.
+ * Un número con coma: con al menos una cifra decimal y como mucho `max` (29,4 · 2,45 · 3,675 ·
+ * 3,0), para que las sumas de la hoja cuadren siempre. El cero, sin decimales: 0.
  */
-export function coma(x, max = 2) {
+export function coma(x, max = 3) {
   const f = 10 ** max;
   if (Math.abs(Math.round(x * f)) === 0) return '0';
   let s = (Math.round(x * f) / f).toFixed(max);

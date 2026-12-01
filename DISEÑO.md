@@ -383,7 +383,7 @@ Por dentro todo sigue en **julitos** (la Eₚ de un cuadrito de altura) y en cua
 - **Regla horizontal:** debajo del tablero, una marca por cuadrito y la distancia en metros en cada borde de casilla (0 · 1,5 · 3,0 · …), para leer las d de μ · m · g · d.
 - **Regla en metros o en julios:** arriba de la regla hay un interruptor **m | J**; tocándolo (o tocando la regla) cada marca pasa a decir la **Eₚ de esa altura en julios** (0 · 4,9 · 9,8 · … J), y vuelta. Lo elegido se recuerda (`fuga-eme-regla-julios`).
 - **Energías en julios:** julitos · m · g · `cuadrito`. Con m = 1,0 kg y g = 9,8 m/s², un julito vale 4,9 J.
-- **Números con coma** y, como en los problemas, con al menos una cifra decimal (29,4 J · 3,0 m · 2,45 J); el cero, «0».
+- **Números con coma** y, como en los problemas, con al menos una cifra decimal y como mucho tres (29,4 J · 3,0 m · 2,45 J · 3,675 J), para que las sumas de la hoja cuadren siempre; el cero, «0».
 - Las **pegatinas** dicen julios (−4,9 J); la **barra de energía** en directo es continua, con una cifra decimal; las etiquetas flotantes, «−4,9 J ■» (cada cuadradito sigue siendo un julito).
 - La **hoja de resultado** da el balance y la cuenta en julios: 29,4 J = 9,8 J + 4,9 J + 14,7 J.
 - Cada nivel tiene su **enunciado** («Problema 7.11. Un bloque de masa m = 1,0 kg…»): una ficha del libro que sale en la charla y se vuelve a ver tocando el título del nivel.
@@ -458,7 +458,7 @@ Pieza nueva del libro (`muelle: { k, x }`, forma de hueco «muelle»): una **pla
 
 - **Un nivel normal**, sin mecánicas nuevas ni charla. Sale de 3,25 m (31,85 J), donde acabó el 14; la bandera está a **3,75 m** (36,75 J).
 - **Tablero:** 5 × 3, trazado de la travesía con el valle a 1,5 m (así la colina y la bajada ocupan cada una su casilla entera, d = 1,5 m): caída al valle, colina (7, cima a 2,5 m), bajada (13), escalera mecánica (14) y subida a la meta.
-- **Piezas:** colinas de hielo (μ = 0), asfalto (0,4) y arena (0,6); bajadas de hielo y asfalto; escaleras averiada, de +14,7 J y de +19,6 J. Sin madera: con μ = 0,25 en una sola casilla saldría 3,675 J, con tres decimales (y «3,68» descuadraría la suma de la hoja).
+- **Piezas:** colinas de hielo (μ = 0), asfalto (0,4) y arena (0,6); bajadas de hielo y asfalto; escaleras averiada, de +14,7 J y de +19,6 J. Sin madera: con μ = 0,25 en una sola casilla saldría 3,675 J (se ve con sus tres decimales, pero es un número feo para un repaso).
 - **Solución única:** colina de arena (8,82 J), bajada de asfalto (5,88 J) y escalera de +19,6 J: 31,85 + 19,6 = 36,75 + 8,82 + 5,88. De las otras 17, 8 no llegan y 9 se pasan.
 
 ### Mundo III · La pizarra (niveles 19 a 24): el giro
