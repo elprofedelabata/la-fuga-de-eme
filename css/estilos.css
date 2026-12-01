@@ -96,6 +96,7 @@ button { font: inherit; color: inherit; }
 .ficha.ec { background: var(--julito); }
 .ficha.calor { background: var(--calor); }
 .ficha.gana { background: #3C8D3C; }
+.ficha.muelle { background: #2F7F75; }
 
 /* ---------- tablero ---------- */
 .tablero-zona { flex: 1 1 auto; min-height: 220px; container-type: size; display: grid; place-items: center; }
@@ -223,6 +224,9 @@ button { font: inherit; color: inherit; }
   background: var(--calor); border-radius: 9px;
 }
 .pieza .pegatina.gana { background: #3C8D3C; }   /* da julitos */
+/* muelle (libro): su k y su x, en dos líneas; los homologados de EME, en su granate */
+.pieza .pegatina.muelle { background: #2F7F75; font-size: 11px; line-height: 1.15; padding: 2px 6px; }
+.pieza .pegatina.muelle.homologado { background: #93392C; }
 .pieza .pegatina.cero { background: #9a9a9a; }
 .pieza .pegatina.mu { background: #3d6a99; font-style: italic; }   /* el coeficiente de rozamiento (libro) */
 .pieza .pegatina.mu.cero { background: #9a9a9a; }   /* μ = 0: no roza */

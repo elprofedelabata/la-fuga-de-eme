@@ -154,6 +154,7 @@ function crearBandeja() {
     const pierde = cambioDe(p);   // negativo si da julitos
     b.setAttribute('aria-label', p.gana != null
       ? `${p.nombre.join(' ')}: da ${energia(p.gana)}`
+      : p.muelle ? `${p.nombre.join(' ')}: constante ${coma(p.muelle.k)} newtons por metro, comprimido ${coma(p.muelle.x)} metros`
       : p.mu != null ? `${p.nombre.join(' ')}: coeficiente de rozamiento ${coma(p.mu)}`
         : `${p.nombre.join(' ')}: pierde ${energia(pierde)}`);
     const cv = document.createElement('canvas');
@@ -170,7 +171,7 @@ function crearBandeja() {
     b.append(cv);
     b.insertAdjacentHTML('beforeend',
       `<span class="n1">${p.nombre[0]}</span><span class="n2">${p.nombre[1]}</span>` +
-      `<span class="pegatina${p.gana != null ? ' gana' : ''}${p.mu != null ? ` mu${p.mu ? '' : ' cero'}` : (p.gana ?? pierde) ? '' : ' cero'}">${textoPegatina(p)}</span>`);
+      `<span class="pegatina${p.gana != null ? ' gana' : ''}${p.muelle ? ` muelle${p.homologado ? ' homologado' : ''}` : p.mu != null ? ` mu${p.mu ? '' : ' cero'}` : (p.gana ?? pierde) ? '' : ' cero'}">${textoPegatina(p)}</span>`);
     b.addEventListener('pointerdown', (e) => posibleArrastre(e, { pieza: p, desde: 'bandeja' }));
     b.addEventListener('click', () => { if (!suprimirClick) tocarPieza(p.id); });
     cont.append(b);
@@ -180,6 +181,8 @@ function crearBandeja() {
 /** Lo que pone la pegatina de una pieza: «−2» en el cuaderno, «−9,8 J» en el libro. */
 function textoPegatina(p, viejo = estado.pegatinasViejas) {
   if (p.mu != null) return `μ = ${coma(p.mu)}`;      // en el libro, el coeficiente de rozamiento
+  // un muelle: su constante y lo que está comprimido (la energía, ½ · k · x², la calcula el jugador)
+  if (p.muelle) return `k = ${String(p.muelle.k)} N/m<br>x = ${coma(p.muelle.x)} m`;
   const n = p.gana ?? cambioDe(p), signo = p.gana != null ? '+' : '−';
   if (serio() && !viejo) return n ? `${signo}${valorE(n)} J` : '0 J';
   return `${signo}${n}`;
@@ -541,7 +544,7 @@ function lanzar() {
   estado.escalaE = NIVEL.energia + estado.analisis.ganancias;   // la barra, con lo que darán las escaleras
   const E = NIVEL.energia, ganancias = estado.analisis.ganancias;
   $('directo-pie').textContent = ganancias
-    ? `Total: sale con ${energia(E)} y las escaleras le dan ${energia(ganancias)} más.`
+    ? `Total: sale con ${energia(E)} y ${quienDa(estado.analisis.piezas).toLowerCase()} le ${estado.analisis.piezas.filter((p) => cambioDe(p) < 0).length > 1 ? 'dan' : 'da'} ${energia(ganancias)} más.`
     : `Total: ${energia(E)}. Siempre.`;
   ocultarEnunciado();
   estado.espera = 0;
@@ -595,6 +598,7 @@ const ICONOS = {
   Ep: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 L9.5 7 L13.5 13.5 L16.5 9.5 L22 20 Z"/><path d="M7.6 10.4 L9.5 12 L11.4 10.4" class="nieve"/></svg>',
   Ec: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 17.5 A9 9 0 1 1 20.8 17.5"/><path d="M5.6 10.2 L7.2 11.2 M12 5.5 V7.4 M18.4 10.2 L16.8 11.2"/><path d="M12 15.5 L16.6 9.4"/><circle cx="12" cy="15.5" r="1.6" class="nucleo"/></svg>',
   motor: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 L5 13.5 H11 L10 22 L19 10 H13 Z"/></svg>',
+  muelle: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 H4 L6 6 L8 18 L10 6 L12 18 L14 6 L16 18 L18 6 L20 12 H22"/></svg>',
   calor: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 C12.5 6.5 18.5 9 18.5 14.5 A6.5 6.5 0 0 1 5.5 14.5 C5.5 11 8 9.5 8.5 7 C10 9 10.5 10 10.5 11.5 C12.5 9.5 12.5 6 12 2.5 Z"/><path d="M12 21 A2.6 2.6 0 0 1 9.4 18.4 C9.4 16.5 11.5 15.8 12 13.8 C12.8 15.8 14.6 16.6 14.6 18.4 A2.6 2.6 0 0 1 12 21 Z" class="nucleo"/></svg>',
 };
 
@@ -647,7 +651,7 @@ function grupo(n, clase, etiqueta) {
   for (let i = 0; i < Math.floor(n + 1e-9); i++) fs.append(Object.assign(document.createElement('i'), { className: `ficha ${clase}` }));
   // medio julito (cimas a media altura): media ficha
   if (n % 1 > 0.25) fs.append(Object.assign(document.createElement('i'), { className: `ficha ${clase} media` }));
-  const icono = ICONOS[{ ep: 'Ep', ec: 'Ec', calor: 'calor', gana: 'motor' }[clase]];
+  const icono = ICONOS[{ ep: 'Ep', ec: 'Ec', calor: 'calor', gana: 'motor', muelle: 'muelle' }[clase]];
   const txt = document.createElement('small');
   txt.innerHTML = `${icono}<span>${etiqueta} · ${valorE(n)}${unidadE()}</span>`;
   g.append(fs, txt);
@@ -686,11 +690,13 @@ function mostrarResultado() {
   const perdidasPiezas = conPerdida.map((p) => cambioDe(p));
   // escaleras mecánicas: lo que dan se suma a la energía de salida
   const conGanancia = piezas.filter((p) => cambioDe(p) < 0);
-  const gananciasGrupos = () => conGanancia.forEach((p) => bal.append(grupo(p.gana, 'gana', 'escalera')));
+  const gananciasGrupos = () => conGanancia.forEach((p) => bal.append(p.muelle
+    ? grupo(-cambioDe(p), 'muelle', 'muelle')
+    : grupo(p.gana, 'gana', 'escalera')));
   // las cuentas: en el cuaderno, números sueltos (7 = 4 + 3); en el libro, en julios (29,4 J = 9,8 J + …)
   const u = unidadE();
   const suma = (xs) => xs.map((x) => `${valorE(x)}${u}`).join(' + ');
-  const entra = suma([E, ...conGanancia.map((p) => p.gana)]);   // lado izquierdo del balance
+  const entra = suma([E, ...conGanancia.map((p) => -cambioDe(p))]);   // lado izquierdo del balance
   const metaTxt = serio() ? `${aAltura(hm)} (allí, ${EP} = ${energia(hm)})` : aAltura(hm);
   let msg, ecu;
   if (tipo === 'meta') {
@@ -740,7 +746,7 @@ function mostrarResultado() {
   } else {
     const tiene = E + ganancias - perdidas;   // la energía con la que podía subir
     msg = ganancias
-      ? `Las escaleras le dieron ${energia(ganancias)}: en total tenía ${energia(tiene)}, y la meta está ${metaTxt}. No le llegaba para subir.`
+      ? `${quienDa(conGanancia)} le ${conGanancia.length > 1 ? 'dieron' : 'dio'} ${energia(ganancias)}: en total tenía ${energia(tiene)}, y la meta está ${metaTxt}. No le llegaba para subir.`
       : `Por el camino perdió ${energia(perdidas)}: solo le quedaban ${energia(tiene)} para subir, y la meta está ${metaTxt}.`;
     gananciasGrupos();
     bal.append(grupo(Math.max(tiene, 0), 'ep', 'altura máx.'));
@@ -752,8 +758,8 @@ function mostrarResultado() {
   const pista = $('pista-ayuda');
   pista.hidden = !(tipo !== 'meta' && estado.fallos >= 2);
   const enMeta = serio() ? 'Eₚ en la meta' : 'altura de la meta';
-  pista.textContent = NIVEL.piezas.some((p) => p.gana != null)
-    ? `Pista: ${valorE(E)}${u} + ¿? (lo que tienen que dar las escaleras) = ${valorE(hm)}${u} (${enMeta})`
+  pista.textContent = NIVEL.piezas.some((p) => p.gana != null || p.muelle)
+    ? `Pista: ${valorE(E)}${u} + ¿? (lo que tiene que dar ${quienDa(NIVEL.piezas).toLowerCase()}) = ${valorE(hm)}${u} (${enMeta})`
     : `Pista: ${valorE(E)}${u} = ${valorE(hm)}${u} (${enMeta}) + ¿? (lo que tienen que perder las piezas)`;
   // «Al mapa» (allí se ve desbloquearse el siguiente nivel). Si está superado, es el botón
   // principal; si no, lo es «Reintentar». En el último nivel de un mundo superado, «¡A escapar!»
@@ -766,6 +772,15 @@ function mostrarResultado() {
   $('al-mapa-texto').textContent = escapar ? '¡A escapar!' : 'Al mapa';
   $('hoja').hidden = false;
   $('btn-reintentar').focus({ preventScroll: true });
+}
+
+/** Quién da energía entre unas piezas: «La escalera», «Las escaleras», «El muelle»… */
+function quienDa(piezas) {
+  const dan = piezas.filter((p) => p.gana != null || p.muelle);
+  const muelles = dan.some((p) => p.muelle), escaleras = dan.some((p) => p.gana != null);
+  if (muelles && escaleras) return 'Los muelles y las escaleras';
+  const varias = new Set(Object.values(estado.colocadas ?? {}).filter((p) => dan.includes(p))).size > 1;
+  return muelles ? (varias ? 'Los muelles' : 'El muelle') : (varias ? 'Las escaleras' : 'La escalera');
 }
 
 function pintarEstrellas(cont, n) {
@@ -1085,7 +1100,7 @@ function dibujarExplicacion(c, w) {
     const [x1, y1] = v.px(anchoTablero(), altoTablero());
     const cx = x1 - B * 0.6 + (1 - s) * B * 1.3, cy = y1 + B * 0.62;
     c.beginPath(); c.rect(0, y1 - v.k * 1.4, x1, H() + v.k * 3); c.clip();   // asoma desde el borde del tablero
-    dibujarEme(c, cx, cy, B, { primo: true, expr: 'serio', px: -0.9, py: 0.2, seed: 8 });
+    dibujarEme(c, cx, cy, B, { primo: true, expr: ex.cara ?? 'serio', px: -0.9, py: 0.2, seed: 8 });
     const nota = aparece(0.8, 0.4);
     if (nota > 0) {
       c.globalAlpha = nota;
@@ -1094,10 +1109,11 @@ function dibujarExplicacion(c, w) {
       c.textAlign = 'right'; c.textBaseline = 'middle';
       const xt = cx - B * 0.62, yt = cy - B * 0.15;
       c.lineJoin = 'round'; c.lineWidth = 5; c.strokeStyle = 'rgba(255,254,249,0.95)';
-      c.strokeText('Compruebe sus unidades.', xt, yt);
+      const frase = ex.nota ?? 'Compruebe sus unidades.';
+      c.strokeText(frase, xt, yt);
       c.fillStyle = '#B4503F';
-      c.fillText('Compruebe sus unidades.', xt, yt);
-      const ancho = c.measureText('Compruebe sus unidades.').width;
+      c.fillText(frase, xt, yt);
+      const ancho = c.measureText(frase).width;
       c.strokeStyle = '#B4503F'; c.lineWidth = 1.6;
       c.beginPath(); c.moveTo(xt - ancho, yt + tam * 0.62); c.lineTo(xt, yt + tam * 0.55); c.stroke();
     }
@@ -1211,8 +1227,19 @@ function fotograma(ahora) {
         cambioJulitos(-n, pose, s.dir);
       }
     }
+    // lo que da un muelle, también de una vez: «+19,6 J ■»
+    for (const p of new Set(Object.values(estado.colocadas).filter((q) => q?.muelle))) {
+      const L = Object.keys(estado.colocadas).filter((c) => estado.colocadas[c] === p)
+        .reduce((a, c) => a + (s.ganadoCelda[c] ?? 0), 0);
+      const n = -cambioDe(p);
+      if (pose && n > 0 && L >= n - 1e-6 && !estado.etiquetas[p.id]) {
+        estado.etiquetas[p.id] = 1;
+        cambioJulitos(n, pose, s.dir);
+      }
+    }
     // y cada julito que da una escalera mecánica, como «+1 ■»
     for (const [c, L] of Object.entries(s.ganadoCelda)) {
+      if (estado.colocadas[c]?.muelle) continue;
       const n = Math.max(0, -cambioPorCasilla(estado.colocadas[c]));
       const deben = etiquetasPerdida(L, n);
       while (pose && (estado.etiquetas[`+${c}`] ?? 0) < deben) {
@@ -1342,7 +1369,7 @@ function charlar(frases, alTerminar) {
     if (f.anim === 'enunciado') mostrarEnunciado(); else ocultarEnunciado();
     const dibujo = { julitos: 'julitos', total: 'total', eme: 'eme', medida: 'medida', medidaDoble: 'medidaDoble' }[f.anim];
     if (dibujo !== estado.explica?.tipo) estado.explica = dibujo ? { tipo: dibujo, t0: reloj } : null;
-    if (estado.explica) Object.assign(estado.explica, { formas: f.medir, alto: f.altoCota });   // (las cotas: qué medir y a qué altura)
+    if (estado.explica) Object.assign(estado.explica, { formas: f.medir, alto: f.altoCota, nota: f.nota, cara: f.caraEme });   // (cotas: qué medir y a qué altura; EME: su nota y su cara)
     estado.cara = { expr: f.expr ?? 'idle', px: f.px ?? 0.3, py: f.py ?? 0.3 };
     estado.huecosEnFoco = !!f.zonas?.includes('huecos');   // los huecos laten mientras se habla de ellos
     mostrarFoco(() => (f.zonas ?? []).flatMap(zona));

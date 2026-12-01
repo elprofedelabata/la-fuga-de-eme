@@ -14,6 +14,7 @@ export const C = {
 export const MAT_COLOR = {
   fijo: '#E9E1CE', hielo: '#D4EBF7', arena: '#EED298', madera: '#CD965C', asfalto: '#96969C',
   escalera: '#A9B0B8',
+  muelle: '#C9D4DE',
   // el terreno fijo en el libro de texto: una tinta plana de imprenta, con su trama de puntos
   'fijo-libro': '#E6E1F0',
 };
@@ -187,6 +188,10 @@ function patron(ctx, mat) {
       const jx = r() * N;
       g.beginPath(); g.moveTo(jx, y); g.lineTo(jx, y + 8); g.stroke();
     }
+  } else if (mat === 'muelle') {
+    // placa de acero con remaches
+    g.fillStyle = 'rgba(90,100,112,0.55)';
+    for (const [x, y] of [[8, 8], [32, 8], [20, 30], [44, 30], [8, 40]]) { g.beginPath(); g.arc(x, y, 1.6, 0, 6.29); g.fill(); }
   } else if (mat === 'escalera') {
     // chapa de metal con estrías
     g.strokeStyle = 'rgba(80,88,98,0.55)';
@@ -279,9 +284,10 @@ export function dibujarTablero(ctx, W, nivel, colocadas) {
   }
   cerrar();
 
-  // escaleras mecánicas colocadas: pasamanos por encima de los escalones
+  // escaleras mecánicas colocadas: pasamanos por encima de los escalones; muelles: el resorte
   for (const [cs, p] of Object.entries(colocadas)) {
     if (p?.material === 'escalera') pasamanos(ctx, v, pista, celdas, Number(cs));
+    if (p?.muelle) resorte(ctx, v, pista, celdas, Number(cs), p);
   }
 
   // huecos vacíos: recuadro discontinuo, icono de la forma y conectores
@@ -319,6 +325,48 @@ export function dibujarTablero(ctx, W, nivel, colocadas) {
   ctx.strokeStyle = 'rgba(229,83,61,0.75)';
   ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(0, ym); ctx.lineTo(xm, ym); ctx.stroke();
+  ctx.restore();
+}
+
+/**
+ * Un muelle en su casilla: una plataforma lanzadora. Bajo el suelo, en un corte del terreno, el
+ * resorte comprimido (más vueltas cuanto más comprimido) y, en la superficie, la placa sobre la
+ * que pasa Eme. Los homologados de EME, en granate.
+ */
+function resorte(ctx, v, pista, celdas, celda, p) {
+  const pts = [];
+  for (let i = 0; i < celdas.length; i++) if (celdas[i] === celda) pts.push(pista[i], pista[i + 1]);
+  if (pts.length < 2) return;
+  const x0 = Math.min(...pts.map(([x]) => x)), x1 = Math.max(...pts.map(([x]) => x));
+  const h = pts[0][1], fondo = Math.max(0.08, h - 0.95);
+  const xa = x0 + 0.3, xb = x1 - 0.3, eje = (h - 0.12 + fondo) / 2, amp = (h - 0.12 - fondo) * 0.42;
+  const color = p.homologado ? '#93392C' : '#3F4B58';
+  ctx.save();
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // el corte del terreno
+  const [ax, ay] = v.px(xa, h), [bx, by] = v.px(xb, fondo);
+  ctx.fillStyle = '#F4F1EA';
+  ctx.fillRect(ax, ay, bx - ax, by - ay);
+  ctx.strokeStyle = C.lapiz; ctx.lineWidth = 1.4;
+  ctx.strokeRect(ax, ay, bx - ax, by - ay);
+  // el resorte, tumbado: un zigzag de vueltas apretadas
+  const vueltas = Math.round(5 + 9 * Math.min(1, p.muelle.x / 0.5));
+  ctx.strokeStyle = color; ctx.lineWidth = Math.max(1.5, v.k * 0.06);
+  ctx.beginPath();
+  for (let i = 0; i <= vueltas * 2; i++) {
+    const x = xa + 0.15 + ((xb - xa - 0.5) * i) / (vueltas * 2);
+    const y = i === 0 || i === vueltas * 2 ? eje : eje + (i % 2 ? amp : -amp);
+    const [px, py] = v.px(x, y);
+    if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+  }
+  ctx.stroke();
+  // el tope que suelta el muelle, a la derecha, y la placa de la superficie
+  ctx.fillStyle = p.homologado ? '#B4503F' : '#6E7C8A';
+  ctx.strokeStyle = C.lapiz; ctx.lineWidth = 1.2;
+  const [tx0, ty0] = v.px(xb - 0.35, h - 0.12), [tx1, ty1] = v.px(xb - 0.12, fondo);
+  ctx.fillRect(tx0, ty0, tx1 - tx0, ty1 - ty0); ctx.strokeRect(tx0, ty0, tx1 - tx0, ty1 - ty0);
+  const [qx0, qy0] = v.px(xa - 0.1, h + 0.04), [qx1, qy1] = v.px(xb + 0.1, h - 0.12);
+  ctx.fillRect(qx0, qy0, qx1 - qx0, qy1 - qy0); ctx.strokeRect(qx0, qy0, qx1 - qx0, qy1 - qy0);
   ctx.restore();
 }
 
@@ -417,6 +465,11 @@ export function iconoForma(ctx, cx, cy, L, forma, color) {
       ctx.lineTo(cx - 20 * s + i * 10 * s, cy + 12 * s - (i + 1) * 9 * s);
       ctx.lineTo(cx - 10 * s + i * 10 * s, cy + 12 * s - (i + 1) * 9 * s);
     }
+  } else if (forma === 'muelle') {
+    // un resorte tumbado
+    ctx.moveTo(cx - 22 * s, cy);
+    for (let i = 0; i <= 8; i++) ctx.lineTo(cx - 18 * s + i * 4.5 * s, cy + (i % 2 ? -8 : 8) * s);
+    ctx.lineTo(cx + 22 * s, cy);
   } else if (forma === 'colina') {
     ctx.moveTo(cx - 22 * s, cy + 8 * s);
     ctx.bezierCurveTo(cx - 8 * s, cy + 8 * s, cx - 8 * s, cy - 16 * s, cx, cy - 16 * s);
@@ -516,6 +569,7 @@ export function dibujarMiniatura(ctx, lado, celda, pieza, nivel = NIVEL) {
   }
   if (pts.length > 1) lapiz(ctx, pts, { ancho: 2, doble: false, amp: 0.4 });
   if (pieza.material === 'escalera') for (const c of mias) pasamanos(ctx, v0, pista, celdas, c);
+  if (pieza.muelle) for (const c of mias) resorte(ctx, v0, pista, celdas, c, pieza);
 }
 
 // ---------- Eme ----------

@@ -367,7 +367,7 @@ A partir de aquí, Eₚ = m·g·h con g = 9,8 y datos reales (masas, alturas, lo
 1. **«El cambio de moneda»** (11). Hecho: ver «Nivel 11» más abajo. La traducción directa del cuaderno: las pegatinas dicen cuántos julios quita cada pieza. EME vigila: «Compruebe sus unidades».
 2. **«Datos del problema»** (12). Hecho: ver «Nivel 12» más abajo. Rozamiento en llano con μ: W = μ·m·g·d. La pérdida ya depende de lo que mide el tramo.
 3. **«Da igual la cuesta»** (13). Hecho: ver «Nivel 13» más abajo. Rozamiento en cuestas: W = μ·m·g·cos θ·L = μ·m·g·d, con d lo que se avanza en horizontal. La bajada larga y empinada roza lo mismo que el llano de la misma anchura.
-4. **«Muelle homologado»** (14). Muelles con ½·k·x². EME deja en la bandeja muelles «oficiales» que parecen ayudar pero no dan lo justo.
+4. **«Muelle homologado»** (14). Hecho: ver «Nivel 14» más abajo. Muelles con ½·k·x². EME deja en la bandeja muelles «homologados», de k enorme y casi sin comprimir, que no dan lo justo.
 5. **«El transportador del margen»** (15). Eme encuentra un transportador de ángulos: se desbloquean las **piezas giratorias** (cintas transportadoras a favor o en contra).
 6. **«La rata del margen»** (16). Ventiladores (con la rata como guiño), combinados con todo lo anterior.
 7. **«M contra m»** (17). EME echa una carrera para cortarle el paso. Nivel trampa: con mucha más masa, llega exactamente igual de lejos. «¡Imposible! ¡Yo peso mucho más!» — «La masa se va en las cuentas, primo». EME sale humillado y más decidido.
@@ -441,6 +441,18 @@ En el libro, junto a «Quitar todas las piezas», hay un botón de **calculadora
 - **Solución única:** escalera de +39,2 J, bajada doble de asfalto (5,88 J) y colina de arena (8,82 J): 2,45 + 39,2 = 26,95 + 5,88 + 8,82. Con la escalera de +29,4 J casi nunca llega; con la de +39,2 J y otras piezas, se pasa.
 - **La lección:** la bajada doble cae 2,75 m, pero solo avanza 1,5 m en horizontal: roza lo mismo que 1,5 m de suelo. Quien multiplique por lo largo de la rampa se equivoca.
 - **Charla** (la primera vez): la escalera da los julios de su pegatina; W = μ · m · g · cos θ · L; «cos θ · L es lo que avanzo en horizontal: d» con una cota «d = 1,5 m» sobre la bajada y otra sobre la colina, arriba del tablero; y la meta. (Las cotas de la charla pueden medir cualquier forma de hueco y ponerse a la altura que diga la frase: `medir`, `altoCota`.)
+
+### Muelles
+
+Pieza nueva del libro (`muelle: { k, x }`, forma de hueco «muelle»): una **plataforma lanzadora** con el resorte comprimido bajo el suelo. Al pasar, da a Eme su energía, **E = ½ · k · x²** (en el motor, como lo que da una escalera, repartido por su casilla; no tiene motor). La pegatina dice la k y la x (en dos líneas) y el jugador calcula la energía; la etiqueta flotante sale de una vez («+19,6 J ■»). Los **homologados** de EME (`homologado: true`) van en su granate, en la pegatina y en el dibujo. En el balance, el muelle tiene su propio color y su icono de resorte; los textos dicen «el muelle le da…».
+
+### Nivel 14 · «Muelle homologado»
+
+- **Datos:** m = 1,0 kg. Sale de 2,75 m (26,95 J), donde acabó el 13, y la bandera está a 3,25 m (31,85 J): esta vez hace falta **ganar** energía.
+- **Tablero:** 5 × 3, trazado de la colina con el suelo a 0,5 m (debajo cabe el muelle): bajada lisa, muelle (12), suelo (13), colina (14, cima a 1,25 m) y subida a la meta.
+- **Piezas:** muelles homologados de EME (k = 1960 N/m y 2450 N/m, los dos con x = 0,1 m: 9,8 J y 12,25 J), muelles corrientes (k = 490 N/m con x = 0,3 m: 22,05 J; k = 245 N/m con x = 0,4 m: 19,6 J); suelos de asfalto (μ = 0,4) y arena (0,6); colinas de madera (0,25) y asfalto (0,4).
+- **Solución única:** el muelle **más flojo** (k = 245 N/m, x = 0,4 m: 19,6 J), suelo de arena (8,82 J) y colina de asfalto (5,88 J): 26,95 + 19,6 = 31,85 + 8,82 + 5,88. Con los de EME nunca llega; con el de 490 N/m siempre se pasa.
+- **EME en la charla:** asoma por la esquina con sus notas en rojo («¿Muelles? Traigo los míos.», «Homologados. k = 2450 N/m.» y, ya enfadado, «Compruebe sus cuentas.»). Eme se deja impresionar por las k… hasta que cae en que **la x va al cuadrado** y los de EME casi no están comprimidos. (La nota y la cara de EME las pone cada frase: `nota`, `caraEme`.)
 
 ### Mundo III · La pizarra (niveles 19 a 24): el giro
 

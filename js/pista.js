@@ -27,8 +27,16 @@ const V_ESCALERA = 1.4;
  * m · g · un cuadrito), eso es simplemente μ · d en cuadritos.
  */
 export const cambioDe = (p) => (!p ? 0 : p.gana != null ? -p.gana
-  : p.mu != null ? redondo(p.mu * anchoDe(p))
-    : MATERIALES[p.material].pierde * tamDe(p));
+  : p.muelle ? -redondo(energiaMuelle(p) / julitoEnJ())
+    : p.mu != null ? redondo(p.mu * anchoDe(p))
+      : MATERIALES[p.material].pierde * tamDe(p));
+/**
+ * Un muelle comprimido (libro): al soltarse da su energía, E = ½ · k · x², en julios. Lo que
+ * cuenta es la x, al cuadrado: con muy poca compresión, ni una k enorme da mucho.
+ */
+export const energiaMuelle = (p) => 0.5 * p.muelle.k * p.muelle.x ** 2;
+/** Julios que vale un julito en el nivel en juego (m · g · un cuadrito), o 1 en el cuaderno. */
+const julitoEnJ = () => (NIVEL.unidades ? NIVEL.unidades.m * NIVEL.unidades.g * NIVEL.unidades.cuadrito : 1);
 /** Distancia horizontal que recorre una pieza, en cuadritos: 3 por casilla de ancho. */
 export const anchoDe = (p) => 3 * (p?.doble === 'h' ? 2 : 1);
 /** Quita el ruido de los decimales (0,1 · 3 = 0,30000000000000004). */

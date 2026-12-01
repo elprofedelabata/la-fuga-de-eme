@@ -21,6 +21,8 @@ export const MATERIALES = {
   // Las escaleras mecánicas no rozan: tienen motor y DAN julitos (cada pieza dice cuántos,
   // en `gana`). La energía sale de la red eléctrica: el motor hace trabajo sobre Eme.
   escalera: { nombre: 'escalera mecánica', pierde: 0 },
+  // Los muelles (libro) no rozan: dan la energía que guardan, ½ · k · x² (cada pieza dice su k y su x).
+  muelle: { nombre: 'muelle', pierde: 0 },
 };
 
 export const NIVELES = {
@@ -467,6 +469,50 @@ export const NIVELES = {
       { id: 'bajada-doble-asfalto', forma: 'bajada', doble: 'v', material: 'asfalto', mu: 0.4, nombre: ['Bajada doble', 'de asfalto'] },
       { id: 'colina-madera', forma: 'colina', material: 'madera', mu: 0.25, nombre: ['Colina', 'de madera'] },
       { id: 'colina-arena', forma: 'colina', material: 'arena', mu: 0.6, nombre: ['Colina', 'de arena'] },
+    ],
+  },
+
+  // Muelles: un muelle comprimido una distancia x guarda ½ · k · x². EME deja en la bandeja sus
+  // «muelles homologados», con k enormes… y casi sin comprimir (x = 0,1 m): como la x va al
+  // cuadrado, dan poco. La solución usa el muelle más flojo de todos (k = 245 N/m, x = 0,4 m).
+  14: {
+    numero: 14,
+    titulo: 'Muelle homologado',
+    frase: '¿Un muelle? ¡Por fin algo que me da energía!',
+    unidades: { m: 1.0, g: 9.8, cuadrito: 0.5 },
+    enunciado: {
+      problema: '7.14',
+      texto: 'Un bloque de masa <i>m</i> = 1,0 kg parte del reposo a 2,75 m de altura. Abajo, un muelle comprimido lo '
+        + 'empuja al soltarse. Luego recorre 1,5 m de suelo y una colina, con rozamiento, y sube hasta la bandera, '
+        + 'a 3,25 m. ¿Qué muelle y qué superficies hay que poner? Dato: <i>g</i> = 9,8 m/s².',
+    },
+    columnas: 5,
+    trazado: 'colina',
+    suelo: 1,              // el suelo, a 0,5 m (debajo cabe el muelle)
+    cima: 2.5,             // la cima de la colina, a 1,25 m
+    energia: 5.5,          // empieza donde acabó el nivel 13: a 2,75 m (26,95 J)
+    salidaX: 1.0,
+    meta: { altura: 6.5, bandera: 14.55 },   // 3,25 m: 31,85 J
+    // Solución única: muelle de k = 245 N/m y x = 0,4 m (19,6 J), suelo de arena (μ = 0,6: 8,82 J)
+    // y colina de asfalto (μ = 0,4: 5,88 J): 26,95 + 19,6 = 31,85 + 8,82 + 5,88.
+    huecos: { 12: 'muelle', 13: 'suelo', 14: 'colina' },
+    // EME asoma por la esquina con sus notas; Eme cae en la trampa… y se da cuenta
+    charla: [
+      { texto: '¿¡EME!? ¿Otra vez tú? ¿Qué haces aquí?', expr: 'gulp', anim: 'eme', nota: '¿Muelles? Traigo los míos.', zonas: ['esquina'], px: 0.95, py: -0.5 },
+      { texto: '¡Qué constantes tan grandes! Con un muelle así saldré disparado…', expr: 'win', anim: 'eme', nota: 'Homologados. k = 2450 N/m.', zonas: ['esquina', 'pegatinas'], px: 0.2, py: 0.95 },
+      { texto: 'Un muelle comprimido una distancia x guarda E\u00a0=\u00a0½\u00a0·\u00a0k\u00a0·\u00a0x². Al soltarse, me la da.', zonas: ['pegatinas', 'huecos'], px: 0.2, py: 0.95 },
+      { texto: 'Un momento… La x va al cuadrado. Y los de EME casi no están comprimidos: x\u00a0=\u00a00,1\u00a0m.', expr: 'gulp', zonas: ['pegatinas'], px: 0.2, py: 0.95 },
+      { texto: 'Salgo de 2,75 m y la bandera está a 3,25 m. Esta vez, cuentas en mano.', expr: 'effort', anim: 'eme', caraEme: 'enfado', nota: 'Compruebe sus cuentas.', zonas: ['esquina', 'salida', 'meta', 'calculadora'], px: 0.95, py: 0.3 },
+    ],
+    piezas: [
+      { id: 'muelle-eme-1960', forma: 'muelle', material: 'muelle', muelle: { k: 1960, x: 0.1 }, homologado: true, nombre: ['Muelle', 'homologado'] },
+      { id: 'muelle-eme-2450', forma: 'muelle', material: 'muelle', muelle: { k: 2450, x: 0.1 }, homologado: true, nombre: ['Muelle', 'homologado'] },
+      { id: 'muelle-490', forma: 'muelle', material: 'muelle', muelle: { k: 490, x: 0.3 }, nombre: ['Muelle', 'corriente'] },
+      { id: 'muelle-245', forma: 'muelle', material: 'muelle', muelle: { k: 245, x: 0.4 }, nombre: ['Muelle', 'corriente'] },
+      { id: 'suelo-asfalto', forma: 'suelo', material: 'asfalto', mu: 0.4, nombre: ['Suelo', 'de asfalto'] },
+      { id: 'suelo-arena', forma: 'suelo', material: 'arena', mu: 0.6, nombre: ['Suelo', 'de arena'] },
+      { id: 'colina-madera', forma: 'colina', material: 'madera', mu: 0.25, nombre: ['Colina', 'de madera'] },
+      { id: 'colina-asfalto', forma: 'colina', material: 'asfalto', mu: 0.4, nombre: ['Colina', 'de asfalto'] },
     ],
   },
 };
