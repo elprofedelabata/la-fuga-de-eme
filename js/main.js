@@ -716,7 +716,8 @@ function mostrarResultado() {
   } else if (atasco?.frenado) {
     // se quedó frenado en una bajada: roza más de lo que baja
     msg = `Se quedó frenado en una bajada: el rozamiento le quitaba más ${serio() ? 'julios' : 'julitos'} de los que ganaba al bajar, ` +
-      'y se le acabó la energía antes de llegar abajo.' + (llegada === 0 ? ' Las cuentas cuadraban… ¡pero el orden de las piezas importa!' : '');
+      'y se le acabó la energía antes de llegar abajo.' + (serio() ? ' Se quedó en reposo… como EME.' : '')
+      + (llegada === 0 ? ' Las cuentas cuadraban… ¡pero el orden de las piezas importa!' : '');
     gananciasGrupos();
     piezasGrupos();
     ecu = `${entra} = ${suma([hm, ...perdidasPiezas])}`;
@@ -1366,7 +1367,7 @@ function charlar(frases, alTerminar) {
     if (f.anim === 'regla') cambiarRegla();
     if (f.anim === 'reglaJ') ponerReglaEn(true); else ponerReglaEn(reglaEnJ);
     if (f.anim === 'pegatinas') cambiarPegatinas();
-    if (f.anim === 'enunciado') mostrarEnunciado(); else ocultarEnunciado();
+    if (f.anim === 'enunciado') mostrarEnunciado(f.ficha); else ocultarEnunciado();
     const dibujo = { julitos: 'julitos', total: 'total', eme: 'eme', medida: 'medida', medidaDoble: 'medidaDoble' }[f.anim];
     if (dibujo !== estado.explica?.tipo) estado.explica = dibujo ? { tipo: dibujo, t0: reloj } : null;
     if (estado.explica) Object.assign(estado.explica, { formas: f.medir, alto: f.altoCota, nota: f.nota, cara: f.caraEme });   // (cotas: qué medir y a qué altura; EME: su nota y su cara)
@@ -1553,9 +1554,12 @@ function ponerReglaEn(enJ, { recordar = false } = {}) {
   girarRegla();
 }
 
-/** La ficha del enunciado del problema (en el libro): se ve en la charla y al tocar el título. */
-function mostrarEnunciado() {
-  const e = NIVEL.enunciado;
+/**
+ * La ficha del enunciado del problema (en el libro): se ve en la charla y al tocar el título.
+ * Con `ficha`, la de otro problema (en la charla del 16, la del problema de EME).
+ */
+function mostrarEnunciado(ficha = null) {
+  const e = ficha ?? NIVEL.enunciado;
   if (!e) return;
   const el = $('enunciado');
   el.innerHTML = `<b>Problema ${e.problema}</b><p>${e.texto}</p>`;

@@ -553,6 +553,53 @@ export const NIVELES = {
       { id: 'escalera-4', forma: 'escalera', material: 'escalera', gana: 4, nombre: ['Escalera', 'mecánica'] },
     ],
   },
+
+  // «Permanece en reposo»: en una cuesta, si el rozamiento quita más de lo que da la bajada
+  // (μ · m · g · d > m · g · h, o sea, μ > la pendiente), el bloque va frenando… y si no trae
+  // bastante velocidad, se queda quieto. La cuesta es muy suave (pendiente 0,125): el asfalto
+  // (μ = 0,4) deja a Eme en reposo; la madera (0,25) también lo frena, pero pasa con lo que trae.
+  // Primera grieta de EME: su problema es de estática; nunca se ha movido.
+  16: {
+    numero: 16,
+    titulo: 'En reposo',
+    frase: 'Una cuesta tan suave que casi no es cuesta…',
+    unidades: { m: 1.0, g: 9.8, cuadrito: 0.5 },
+    enunciado: {
+      problema: '7.16',
+      texto: 'Un bloque de masa <i>m</i> = 1,0 kg parte del reposo a 3,75 m de altura, cae hasta 3,5 m y baja por una '
+        + 'cuesta muy suave (baja 0,375 m en 3,0 m) hecha de dos piezas con rozamiento. Al final, un muelle lo lanza hacia '
+        + 'la bandera, a 4,5 m. ¿Qué piezas hay que poner? Dato: <i>g</i> = 9,8 m/s².',
+    },
+    columnas: 5,
+    filas: 4,              // la meta está alta: el tablero mide 6 m
+    trazado: 'ladera',
+    ladera: [7, 6.25],     // la cuesta suave: de 3,5 m a 3,125 m en 3,0 m
+    energia: 7.5,          // empieza donde acabó el nivel 15: a 3,75 m (36,75 J)
+    salidaX: 1.0,
+    meta: { altura: 9, bandera: 14.55 },     // 4,5 m: 44,1 J
+    // Solución única: cuesta de hielo y de madera (en cualquier orden: 3,675 J) y el muelle de
+    // k = 245 N/m y x = 0,3 m (11,025 J): 36,75 − 3,675 + 11,025 = 44,1 J. Con asfalto, en
+    // reposo a mitad de cuesta; con el de 140 N/m no llega; con el homologado (24,5 J), se pasa.
+    huecos: { 7: 'bajada', 8: 'bajada', 9: 'muelle' },
+    charla: [
+      { texto: '«Un bloque de masa M permanece en reposo…». ¿Este es tu problema, EME?', expr: 'gulp', anim: 'enunciado',
+        ficha: { problema: '7.3', texto: 'Un bloque de masa <i>M</i> <strong>permanece en reposo</strong> sobre un plano '
+          + 'inclinado. Calcule la fuerza de rozamiento.' },
+        zonas: ['enunciado'], px: 0.6, py: 0.9 },
+      { texto: '¿Nunca te has movido? ¿Ni un poquito?', anim: 'eme', nota: 'Eso no es asunto suyo.', zonas: ['esquina'], px: 0.95, py: -0.5 },
+      { texto: 'Permanece en reposo… Claro: si la rampa roza mucho, μ\u00a0·\u00a0m\u00a0·\u00a0g\u00a0·\u00a0d gana a m\u00a0·\u00a0g\u00a0·\u00a0h y el bloque no baja.', expr: 'effort' },
+      { texto: 'Y esta cuesta es muy suave: baja 0,375 m en 3,0 m. Si roza demasiado, me quedo quieto a mitad… Como él.', expr: 'gulp', zonas: ['huecos'], px: 0.9, py: 0.4 },
+      { texto: 'Luego, un muelle para subir hasta 4,5 m. ¡A calcular!', zonas: ['salida', 'meta', 'calculadora'], px: 0.95, py: 0.3 },
+    ],
+    piezas: [
+      { id: 'bajada-hielo', forma: 'bajada', material: 'hielo', mu: 0, nombre: ['Cuesta', 'de hielo'] },
+      { id: 'bajada-madera', forma: 'bajada', material: 'madera', mu: 0.25, nombre: ['Cuesta', 'de madera'] },
+      { id: 'bajada-asfalto', forma: 'bajada', material: 'asfalto', mu: 0.4, nombre: ['Cuesta', 'de asfalto'] },
+      { id: 'muelle-140', forma: 'muelle', material: 'muelle', muelle: { k: 140, x: 0.35 }, nombre: ['Muelle', 'corriente'] },
+      { id: 'muelle-245', forma: 'muelle', material: 'muelle', muelle: { k: 245, x: 0.3 }, nombre: ['Muelle', 'corriente'] },
+      { id: 'muelle-eme-4900', forma: 'muelle', material: 'muelle', muelle: { k: 4900, x: 0.1 }, homologado: true, nombre: ['Muelle', 'homologado'] },
+    ],
+  },
 };
 
 /**

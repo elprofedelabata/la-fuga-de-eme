@@ -383,7 +383,7 @@ A partir de aquí, Eₚ = m·g·h con g = 9,8 y datos reales (masas, alturas, lo
 3. **«Da igual la cuesta»** (13). Hecho: ver «Nivel 13» más abajo. Rozamiento en cuestas: W = μ·m·g·cos θ·L = μ·m·g·d, con d lo que se avanza en horizontal. La bajada larga y empinada roza lo mismo que el llano de la misma anchura.
 4. **«Muelle homologado»** (14). Hecho: ver «Nivel 14» más abajo. Muelles con ½·k·x². EME deja en la bandeja muelles «homologados», de k enorme y casi sin comprimir, que no dan lo justo.
 5. **«Problema de repaso»** (15). Hecho: ver «Nivel 15» más abajo. Un nivel normal con lo que ya hay (μ en cuestas y escalera mecánica). (El transportador y las piezas giratorias quedan para más adelante.)
-6. **«La rata del margen»** (16). Ventiladores (con la rata como guiño), combinados con todo lo anterior.
+6. **«En reposo»** (16). Hecho: ver «Nivel 16» más abajo. Una cuesta muy suave donde, si roza demasiado, Eme se queda en reposo… como EME (primera grieta). (Los ventiladores de «La rata del margen» quedan para más adelante.)
 7. **«M contra m»** (17). EME echa una carrera para cortarle el paso. Nivel trampa: con mucha más masa, llega exactamente igual de lejos. «¡Imposible! ¡Yo peso mucho más!» — «La masa se va en las cuentas, primo». EME sale humillado… y, por un instante, ha sonreído al deslizar (segunda grieta).
 8. **«El choque»** (18). Final del libro. EME bloquea la salida con su cuerpo y Eme tiene que usar un **choque** (momento lineal; en uno inelástico parte de la energía se va en calor) para apartarlo y saltar. El choque saca a EME de su problema: se queda sin sitio (tercera grieta).
 
@@ -474,6 +474,14 @@ Pieza nueva del libro (`muelle: { k, x }`, forma de hueco «muelle»): una **pla
 - **Tablero:** 5 × 3, trazado de la travesía con el valle a 1,5 m (así la colina y la bajada ocupan cada una su casilla entera, d = 1,5 m): caída al valle, colina (7, cima a 2,5 m), bajada (13), escalera mecánica (14) y subida a la meta.
 - **Piezas:** colinas de hielo (μ = 0), asfalto (0,4) y arena (0,6); bajadas de hielo y asfalto; escaleras averiada, de +14,7 J y de +19,6 J. Sin madera: con μ = 0,25 en una sola casilla saldría 3,675 J (se ve con sus tres decimales, pero es un número feo para un repaso).
 - **Solución única:** colina de arena (8,82 J), bajada de asfalto (5,88 J) y escalera de +19,6 J: 31,85 + 19,6 = 36,75 + 8,82 + 5,88. De las otras 17, 8 no llegan y 9 se pasan.
+
+### Nivel 16 · «En reposo»
+
+- **La física:** en una cuesta, si el rozamiento quita más de lo que da la bajada (μ · m · g · d > m · g · h, es decir, μ mayor que la pendiente), el bloque va frenando; si no trae bastante velocidad, **se queda en reposo**. En el juego es la parada «frenado en una bajada»; en el libro, la hoja añade «Se quedó en reposo… como EME».
+- **Tablero:** 5 × 4 (la meta está alta), trazado nuevo **«ladera»**: caída corta, **cuesta recta muy suave** de dos casillas (7 y 8: de 3,5 m a 3,125 m en 3,0 m; pendiente 0,125), llano con un muelle (9) y subida a la bandera, a **4,5 m** (44,1 J). Sale de 3,75 m (36,75 J), donde acabó el 15.
+- **Piezas:** cuestas de hielo (μ = 0), madera (0,25) y asfalto (0,4); muelles corrientes de k = 140 N/m (x = 0,35 m: 8,575 J) y k = 245 N/m (x = 0,3 m: 11,025 J), y uno homologado de EME (k = 4900 N/m, x = 0,1 m: 24,5 J).
+- **Solución única:** cuesta de hielo y de madera, en cualquier orden (3,675 J), y el muelle de 245 N/m: 36,75 + 11,025 = 44,1 + 3,675. Con asfalto, Eme se queda en reposo a mitad de cuesta (μ = 0,4 > 0,125 y trae poca velocidad); la madera también roza más que la pendiente, pero pasa con lo que trae. Con el muelle de 140 N/m no llega; con el homologado, se pasa.
+- **Charla (primera grieta):** la ficha que sale es la del **problema de EME** («Problema 7.3. Un bloque de masa M **permanece en reposo** sobre un plano inclinado…»); «¿Este es tu problema, EME?». EME asoma: «Eso no es asunto suyo.» — «¿Nunca te has movido? ¿Ni un poquito?». Luego la física (μ · m · g · d gana a m · g · h) y el aviso: «si roza demasiado, me quedo quieto a mitad… Como él». (Una frase de la charla puede enseñar la ficha de otro problema: `ficha`.)
 
 ### Mundo III · La pizarra (niveles 19 a 24): el giro
 

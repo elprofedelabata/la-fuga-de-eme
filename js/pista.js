@@ -349,9 +349,37 @@ function pistaCumbre(nivel) {
   return pts;
 }
 
+/**
+ * Ladera (tablero de 5 columnas): una caída corta, una cuesta recta y muy suave de dos casillas
+ * (de x = 3 a x = 9, de `ladera[0]` a `ladera[1]`), un llano (para un muelle) y la subida en S
+ * hasta la meta.
+ *   columnas 2 y 3: la cuesta suave · columna 4: el llano · columna 5: subida y meta
+ */
+function pistaLadera(nivel) {
+  const hs = nivel.energia, hm = nivel.meta.altura;
+  const [h1, h2] = nivel.ladera;
+  const fin = finPista(nivel), repisa = inicioRepisa(nivel);
+  const suave = (u) => u * u * (3 - 2 * u);
+  const pts = [[0, hs], [1.2, hs]];
+  // caída corta: "quarter pipe" de la salida al principio de la cuesta (de 1.2 a 3)
+  for (let i = 1; i <= 24; i++) {
+    const th = (i / 24) * Math.PI / 2;
+    pts.push([1.2 + 1.8 * (1 - Math.cos(th)), h1 + (hs - h1) * (1 - Math.sin(th))]);
+  }
+  // la cuesta suave, recta (de 3 a 9)
+  for (let i = 1; i <= 24; i++) pts.push([3 + (6 * i) / 24, h1 + ((h2 - h1) * i) / 24]);
+  // el llano (de 9 a 12)
+  for (let i = 1; i <= 12; i++) pts.push([9 + (3 * i) / 12, h2]);
+  // subida en S hasta la repisa de la meta
+  for (let i = 1; i <= 24; i++) pts.push([12 + (repisa - 12) * (i / 24), h2 + (hm - h2) * suave(i / 24)]);
+  // repisa plana y sin rozamiento hasta el precipicio
+  for (let i = 1; i <= 8; i++) pts.push([repisa + ((fin - repisa) * i) / 8, hm]);
+  return pts;
+}
+
 const TRAZADOS = {
   u: pistaU, colina: pistaColina, escaleras: pistaEscaleras, travesia: pistaTravesia, larga: pistaLarga,
-  ascenso: pistaAscenso, final: pistaFinal, cumbre: pistaCumbre,
+  ascenso: pistaAscenso, final: pistaFinal, cumbre: pistaCumbre, ladera: pistaLadera,
 };
 
 export function celdaDe(x, h, cols = 3, nf = 3) {

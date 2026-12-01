@@ -65,6 +65,7 @@ button { font: inherit; color: inherit; }
 .enunciado[hidden] { display: none; }
 .enunciado b { display: block; margin-bottom: 2px; font-size: 14px; color: #3d6a99; }
 .enunciado p { margin: 0; }
+.enunciado strong { color: #3d6a99; }
 @keyframes entra-enunciado { from { opacity: 0; transform: translateY(14px) rotate(-1.5deg); } }
 .icono {
   width: 44px; height: 44px; border: 0; background: none; padding: 8px; border-radius: 10px; cursor: pointer;
@@ -760,6 +761,7 @@ sub { font-size: 0.68em; line-height: 0; vertical-align: -0.28em; margin-left: 0
    meta muy alta, la bandera y los saltos de la celebración asoman por encima del cuaderno. */
 .tablero .lienzo-eme { top: -15.556%; height: 115.556%; }
 .tablero.guiado .lienzo-eme, .tablero.guiado .bocadillo { z-index: 31; }
+.tablero.guiado .bocadillo { z-index: 33; }   /* (por encima de la ficha del enunciado) */
 .tablero.guiado .bocadillo { transition: opacity 0.8s ease; }
 .pieza.guiada { border-color: var(--naranja-o); border-width: 3px; animation: late-pieza 1.4s ease-in-out infinite; }
 @keyframes late-pieza { 50% { box-shadow: 0 0 0 6px rgba(242, 163, 58, 0.35); } }
