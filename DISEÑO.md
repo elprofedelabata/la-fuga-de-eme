@@ -368,7 +368,7 @@ A partir de aquí, Eₚ = m·g·h con g = 9,8 y datos reales (masas, alturas, lo
 2. **«Datos del problema»** (12). Hecho: ver «Nivel 12» más abajo. Rozamiento en llano con μ: W = μ·m·g·d. La pérdida ya depende de lo que mide el tramo.
 3. **«Da igual la cuesta»** (13). Hecho: ver «Nivel 13» más abajo. Rozamiento en cuestas: W = μ·m·g·cos θ·L = μ·m·g·d, con d lo que se avanza en horizontal. La bajada larga y empinada roza lo mismo que el llano de la misma anchura.
 4. **«Muelle homologado»** (14). Hecho: ver «Nivel 14» más abajo. Muelles con ½·k·x². EME deja en la bandeja muelles «homologados», de k enorme y casi sin comprimir, que no dan lo justo.
-5. **«El transportador del margen»** (15). Eme encuentra un transportador de ángulos: se desbloquean las **piezas giratorias** (cintas transportadoras a favor o en contra).
+5. **«Problema de repaso»** (15). Hecho: ver «Nivel 15» más abajo. Un nivel normal con lo que ya hay (μ en cuestas y escalera mecánica). (El transportador y las piezas giratorias quedan para más adelante.)
 6. **«La rata del margen»** (16). Ventiladores (con la rata como guiño), combinados con todo lo anterior.
 7. **«M contra m»** (17). EME echa una carrera para cortarle el paso. Nivel trampa: con mucha más masa, llega exactamente igual de lejos. «¡Imposible! ¡Yo peso mucho más!» — «La masa se va en las cuentas, primo». EME sale humillado y más decidido.
 8. **«El choque»** (18). Final del libro. EME bloquea la salida con su cuerpo y Eme tiene que usar un **choque** (momento lineal; en uno inelástico parte de la energía se va en calor) para apartarlo y saltar.
@@ -453,6 +453,13 @@ Pieza nueva del libro (`muelle: { k, x }`, forma de hueco «muelle»): una **pla
 - **Piezas:** muelles homologados de EME (k = 1960 N/m y 2450 N/m, los dos con x = 0,1 m: 9,8 J y 12,25 J), muelles corrientes (k = 490 N/m con x = 0,3 m: 22,05 J; k = 245 N/m con x = 0,4 m: 19,6 J); suelos de asfalto (μ = 0,4) y arena (0,6); colinas de madera (0,25) y asfalto (0,4).
 - **Solución única:** el muelle **más flojo** (k = 245 N/m, x = 0,4 m: 19,6 J), suelo de arena (8,82 J) y colina de asfalto (5,88 J): 26,95 + 19,6 = 31,85 + 8,82 + 5,88. Con los de EME nunca llega; con el de 490 N/m siempre se pasa.
 - **EME en la charla:** asoma por la esquina con sus notas en rojo («¿Muelles? Traigo los míos.», «Homologados. k = 2450 N/m.» y, ya enfadado, «Compruebe sus cuentas.»). Eme se deja impresionar por las k… hasta que cae en que **la x va al cuadrado** y los de EME casi no están comprimidos. (La nota y la cara de EME las pone cada frase: `nota`, `caraEme`.)
+
+### Nivel 15 · «Problema de repaso»
+
+- **Un nivel normal**, sin mecánicas nuevas ni charla. Sale de 3,25 m (31,85 J), donde acabó el 14; la bandera está a **3,75 m** (36,75 J).
+- **Tablero:** 5 × 3, trazado de la travesía con el valle a 1,5 m (así la colina y la bajada ocupan cada una su casilla entera, d = 1,5 m): caída al valle, colina (7, cima a 2,5 m), bajada (13), escalera mecánica (14) y subida a la meta.
+- **Piezas:** colinas de hielo (μ = 0), asfalto (0,4) y arena (0,6); bajadas de hielo y asfalto; escaleras averiada, de +14,7 J y de +19,6 J. Sin madera: con μ = 0,25 en una sola casilla saldría 3,675 J, con tres decimales (y «3,68» descuadraría la suma de la hoja).
+- **Solución única:** colina de arena (8,82 J), bajada de asfalto (5,88 J) y escalera de +19,6 J: 31,85 + 19,6 = 36,75 + 8,82 + 5,88. De las otras 17, 8 no llegan y 9 se pasan.
 
 ### Mundo III · La pizarra (niveles 19 a 24): el giro
 

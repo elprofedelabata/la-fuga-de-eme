@@ -515,6 +515,44 @@ export const NIVELES = {
       { id: 'colina-asfalto', forma: 'colina', material: 'asfalto', mu: 0.4, nombre: ['Colina', 'de asfalto'] },
     ],
   },
+
+  // Un problema de repaso, sin nada nuevo: colina y bajada con μ y una escalera mecánica (o la
+  // averiada). El valle está a 1,5 m para que la colina y la bajada ocupen cada una su casilla
+  // entera (d = 1,5 m). Sin madera: con μ = 0,25 en una casilla saldría 3,675 J, con tres decimales.
+  15: {
+    numero: 15,
+    titulo: 'Problema de repaso',
+    frase: 'Colina, bajada, escalera… Nada nuevo. ¿Nada nuevo?',
+    unidades: { m: 1.0, g: 9.8, cuadrito: 0.5 },
+    enunciado: {
+      problema: '7.15',
+      texto: 'Un bloque de masa <i>m</i> = 1,0 kg parte del reposo a 3,25 m de altura. Baja hasta 1,5 m, pasa una '
+        + 'colina y una bajada con rozamiento, y una escalera mecánica lo sube hacia la rampa final. ¿Qué piezas hay que '
+        + 'poner para que se pare en la bandera, a 3,75 m? Dato: <i>g</i> = 9,8 m/s².',
+    },
+    columnas: 5,
+    trazado: 'travesia',
+    valle: 3,              // 1,5 m
+    cima: 5,               // la cima de la colina, a 2,5 m
+    suelo: 0.5,            // el fondo, al pie de la escalera (0,25 m)
+    escalera: 2.75,        // la escalera deja a Eme a 1,375 m
+    energia: 6.5,          // empieza donde acabó el nivel 14: a 3,25 m (31,85 J)
+    salidaX: 1.0,
+    meta: { altura: 7.5, bandera: 14.55 },   // 3,75 m: 36,75 J
+    // Solución única: colina de arena (μ = 0,6: 8,82 J), bajada de asfalto (μ = 0,4: 5,88 J) y
+    // escalera de +19,6 J: 31,85 − 8,82 − 5,88 + 19,6 = 36,75 J.
+    huecos: { 7: 'colina', 13: 'bajada', 14: 'escalera' },
+    piezas: [
+      { id: 'colina-hielo', forma: 'colina', material: 'hielo', mu: 0, nombre: ['Colina', 'de hielo'] },
+      { id: 'colina-asfalto', forma: 'colina', material: 'asfalto', mu: 0.4, nombre: ['Colina', 'de asfalto'] },
+      { id: 'colina-arena', forma: 'colina', material: 'arena', mu: 0.6, nombre: ['Colina', 'de arena'] },
+      { id: 'bajada-hielo', forma: 'bajada', material: 'hielo', mu: 0, nombre: ['Bajada', 'de hielo'] },
+      { id: 'bajada-asfalto', forma: 'bajada', material: 'asfalto', mu: 0.4, nombre: ['Bajada', 'de asfalto'] },
+      { id: 'escalera-averiada', forma: 'escalera', material: 'escalera', gana: 0, nombre: ['Escalera', 'averiada'] },
+      { id: 'escalera-3', forma: 'escalera', material: 'escalera', gana: 3, nombre: ['Escalera', 'mecánica'] },
+      { id: 'escalera-4', forma: 'escalera', material: 'escalera', gana: 4, nombre: ['Escalera', 'mecánica'] },
+    ],
+  },
 };
 
 /**
