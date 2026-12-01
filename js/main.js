@@ -61,6 +61,8 @@ const estado = {
   // En el libro, la primera vez, la regla y las pegatinas empiezan en julitos y la charla de
   // Eme las cambia a metros y julios delante del jugador
   reglaVieja: false, pegatinasViejas: false,
+  bocadilloArriba: false,     // en la charla: el bocadillo, encima de Eme y no a su derecha
+  bocadilloDebajo: null,      // en la charla: el bocadillo, por debajo de esta altura (cuadritos)
   explica: null,              // dibujo de la charla sobre el tablero: { tipo, t0 }
 };
 
@@ -923,9 +925,44 @@ function poseEme(w) {
   return { cx: px + nx * B / 2 * (o.sy ?? 1), cy: py + ny * B / 2 * (o.sy ?? 1), B, ang, o, h };
 }
 
-/** Coloca el bocadillo de modo que su pico salga de la boca de Eme. */
+/**
+ * Coloca el bocadillo de modo que su pico salga de la boca de Eme. Con `estado.bocadilloArriba`
+ * (lo pide una frase de la charla), va encima de su cabeza con el pico hacia abajo, si cabe.
+ */
 function bocadilloEnLaBoca(pose) {
   const b = $('bocadillo');
+  if (estado.bocadilloArriba) {
+    const alto = b.offsetHeight;
+    const top = pose.cy - pose.B / 2 - 16 - alto;
+    // (puede subir por encima del tablero, por el hueco libre que queda hasta el título)
+    const libre = $('tablero').getBoundingClientRect().top - document.querySelector('.barra-sup').getBoundingClientRect().bottom;
+    if (top >= -Math.max(0, libre - 6)) {
+      const x = Math.max(4, pose.cx - pose.B * 0.45);
+      if (b.classList.contains('arriba') && Math.abs(x - (b._x ?? -99)) < 2 && Math.abs(top - (b._y ?? -99)) < 2 && alto === b._alto) return;
+      b._x = x; b._y = top; b._alto = alto;
+      b.classList.add('arriba');
+      b.style.setProperty('--bx', `${x.toFixed(1)}px`);
+      b.style.setProperty('--by', `${(top + alto).toFixed(1)}px`);
+      b.style.setProperty('--top', `${top.toFixed(1)}px`);
+      return;
+    }
+  }
+  if (estado.bocadilloDebajo != null) {
+    // por debajo de lo que se explica (los huecos de una fila, por ejemplo), con el pico hacia arriba
+    const alto = b.offsetHeight;
+    const top = vistaTablero(W()).px(0, estado.bocadilloDebajo)[1] + 14;
+    if (top + alto <= H() - 4) {
+      const x = Math.max(4, pose.cx - pose.B * 0.45);
+      if (b.classList.contains('debajo') && Math.abs(x - (b._x ?? -99)) < 2 && Math.abs(top - (b._y ?? -99)) < 2 && alto === b._alto) return;
+      b._x = x; b._y = top; b._alto = alto;
+      b.classList.add('debajo');
+      b.style.setProperty('--bx', `${x.toFixed(1)}px`);
+      b.style.setProperty('--by', `${top.toFixed(1)}px`);
+      b.style.setProperty('--top', `${top.toFixed(1)}px`);
+      return;
+    }
+  }
+  if (b.classList.contains('arriba') || b.classList.contains('debajo')) { b.classList.remove('arriba', 'debajo'); b._x = null; }
   const x = pose.cx + pose.B / 2 + 17;     // a la derecha de Eme, lo que mide el pico y un poco más
   const y = pose.cy + 0.18 * pose.B;       // a la altura de la boca
   const alto = b.offsetHeight;
@@ -1352,6 +1389,8 @@ function charlar(frases, alTerminar) {
     n++;
     if (n >= frases.length) {
       estado.huecosEnFoco = false;
+      estado.bocadilloArriba = false;
+      estado.bocadilloDebajo = null;
       estado.explica = null;
       ocultarEnunciado();
       cambiarRegla();
@@ -1372,6 +1411,8 @@ function charlar(frases, alTerminar) {
     if (dibujo !== estado.explica?.tipo) estado.explica = dibujo ? { tipo: dibujo, t0: reloj } : null;
     if (estado.explica) Object.assign(estado.explica, { formas: f.medir, alto: f.altoCota, nota: f.nota, cara: f.caraEme });   // (cotas: qué medir y a qué altura; EME: su nota y su cara)
     estado.cara = { expr: f.expr ?? 'idle', px: f.px ?? 0.3, py: f.py ?? 0.3 };
+    estado.bocadilloArriba = !!f.arriba;
+    estado.bocadilloDebajo = f.debajo ?? null;
     estado.huecosEnFoco = !!f.zonas?.includes('huecos');   // los huecos laten mientras se habla de ellos
     mostrarFoco(() => (f.zonas ?? []).flatMap(zona));
     decir(f.texto, { alTocar: siguiente });

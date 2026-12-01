@@ -588,7 +588,7 @@ export const NIVELES = {
         zonas: ['enunciado'], px: 0.6, py: 0.9 },
       { texto: '¿Nunca te has movido? ¿Ni un poquito?', anim: 'eme', nota: 'Eso no es asunto suyo.', zonas: ['esquina'], px: 0.95, py: -0.5 },
       { texto: 'Permanece en reposo… Claro: si la rampa roza mucho, μ\u00a0·\u00a0m\u00a0·\u00a0g\u00a0·\u00a0d gana a m\u00a0·\u00a0g\u00a0·\u00a0h y el bloque no baja.', expr: 'effort' },
-      { texto: 'Y esta cuesta es muy suave: baja 0,375 m en 3,0 m. Si roza demasiado, me quedo quieto a mitad… Como él.', expr: 'gulp', zonas: ['huecos'], px: 0.9, py: 0.4 },
+      { texto: 'Y esta cuesta es muy suave: baja 0,375 m en 3,0 m. Si roza demasiado, me quedo quieto a mitad… Como él.', expr: 'gulp', zonas: ['huecos'], debajo: 6, px: 0.4, py: 0.95 },
       { texto: 'Luego, un muelle para subir hasta 4,5 m. ¡A calcular!', zonas: ['salida', 'meta', 'calculadora'], px: 0.95, py: 0.3 },
     ],
     piezas: [
