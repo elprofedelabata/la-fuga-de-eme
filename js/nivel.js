@@ -636,17 +636,17 @@ export const NIVELES = {
     huecos: { 17: 'suelo', 18: 'suelo', 19: 'colina' },
     charla: [
       { habla: 'EME', texto: 'Le reto a una carrera.', expr: 'gulp', rival: { expr: 'serio' }, px: -0.9, py: 0.2 },
-      { texto: '¿EME? ¿Una carrera? ¿Tú y yo?', expr: 'gulp', rival: { expr: 'serio' }, debajo: 7.6, px: -0.9, py: 0.2 },
+      { texto: '¿EME? ¿Una carrera? ¿Tú y yo?', expr: 'gulp', rival: { expr: 'serio' }, px: -0.9, py: 0.2 },
       { habla: 'EME', texto: 'Peso 5,0 kg; usted, 1,0. Llegaré más lejos.', expr: 'gulp', rival: { expr: 'enfado' }, px: -0.9, py: 0.2 },
-      { texto: 'Pesa cinco veces más que yo… ¿Llegará más lejos?', expr: 'gulp', rival: { expr: 'serio' }, debajo: 7.6, px: -0.9, py: 0.2 },
-      { texto: 'Bueno. Yo, a lo mío: pararme en la bandera, a 3,0 m. Con lo que roza cada pieza.', expr: 'effort', rival: { expr: 'serio' }, zonas: ['huecos', 'meta', 'calculadora'], debajo: 7.6, px: 0.95, py: 0.3 },
+      { texto: 'Pesa cinco veces más que yo… ¿Llegará más lejos?', expr: 'gulp', rival: { expr: 'serio' }, px: -0.9, py: 0.2 },
+      { texto: 'Bueno. Yo, a lo mío: pararme en la bandera, a 3,0 m. Con lo que roza cada pieza.', expr: 'effort', rival: { expr: 'serio' }, zonas: ['huecos', 'meta', 'calculadora'], px: 0.95, py: 0.3 },
     ],
     // La primera vez que lo supera: EME no se lo cree… y Eme le pilla disfrutando
     despues: [
-      { texto: '¡Hemos llegado justo al mismo sitio!', expr: 'win', rival: { expr: 'gulp' }, debajo: 5.2, px: -0.9, py: 0.1 },
+      { texto: '¡Hemos llegado justo al mismo sitio!', expr: 'win', rival: { expr: 'gulp' }, px: -0.9, py: 0.1 },
       { habla: 'EME', texto: '¡Imposible! ¡Peso cinco veces más!', expr: 'gulp', rival: { expr: 'enfado' }, px: -0.9, py: 0.1 },
-      { texto: 'La masa se va en las cuentas, primo: en m\u00a0·\u00a0g\u00a0·\u00a0h y en μ\u00a0·\u00a0m\u00a0·\u00a0g\u00a0·\u00a0d va la misma m.', rival: { expr: 'gulp' }, debajo: 5.2, px: -0.9, py: 0.1 },
-      { texto: 'Oye… Te ha gustado bajar, ¿eh?', expr: 'win', rival: { expr: 'serio' }, debajo: 5.2, px: -0.9, py: 0.1 },
+      { texto: 'La masa se va en las cuentas, primo: en m\u00a0·\u00a0g\u00a0·\u00a0h y en μ\u00a0·\u00a0m\u00a0·\u00a0g\u00a0·\u00a0d va la misma m.', rival: { expr: 'gulp' }, px: -0.9, py: 0.1 },
+      { texto: 'Oye… Te ha gustado bajar, ¿eh?', expr: 'win', rival: { expr: 'serio' }, px: -0.9, py: 0.1 },
       { habla: 'EME', texto: 'En absoluto.', expr: 'idle', rival: { expr: 'serio' }, px: -0.9, py: 0.1 },
     ],
     piezas: [

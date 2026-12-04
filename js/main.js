@@ -65,6 +65,7 @@ const estado = {
   bocadilloDebajo: null,      // en la charla: el bocadillo, por debajo de esta altura (cuadritos)
   rival: null,                // en la charla: la cara de EME cuando corre con Eme ({ expr })
   hablaEme: false,            // en la charla: la frase la dice EME (su bocadillo sale de su boca)
+  dialogo: false,             // en la charla habla también EME: estilo conversación
   poseHablante: null,         // dónde está EME (lo apunta al dibujarse), para colocar su bocadillo
   explica: null,              // dibujo de la charla sobre el tablero: { tipo, t0 }
 };
@@ -952,11 +953,15 @@ function xBocadillo(b, pose) {
  */
 function bocadilloEnLaBoca(pose) {
   const b = $('bocadillo');
-  // Habla EME: su bocadillo va debajo de él, con el pico hacia su boca
-  if (estado.hablaEme && estado.poseHablante) {
-    const e = estado.poseHablante, alto = b.offsetHeight;
-    let top = e.cy + e.B / 2 + 14;
-    if (top + alto > H() - 4) top = e.cy - e.B / 2 - 16 - alto;    // (si no cabe debajo, encima)
+  // En las charlas a dos, estilo conversación: el bocadillo de EME, encima de él; el de Eme,
+  // debajo (si no cabe, al otro lado). El pico, siempre hacia la boca de quien habla.
+  const deEme = estado.hablaEme && estado.poseHablante;
+  if (deEme || (estado.dialogo && !estado.bocadilloArriba && estado.bocadilloDebajo == null)) {
+    const e = deEme ? estado.poseHablante : pose, alto = b.offsetHeight;
+    const libre = $('tablero').getBoundingClientRect().top - document.querySelector('.barra-sup').getBoundingClientRect().bottom;
+    const encima = e.cy - e.B / 2 - 16 - alto, debajo = e.cy + e.B / 2 + 14;
+    const cabeEncima = encima >= -Math.max(0, libre - 6), cabeDebajo = debajo + alto <= H() - 4;
+    const top = deEme ? (cabeEncima || !cabeDebajo ? encima : debajo) : (cabeDebajo || !cabeEncima ? debajo : encima);
     const x = xBocadillo(b, e);
     const modo = top > e.cy ? 'debajo' : 'arriba';
     if (b.classList.contains(modo) && Math.abs(x - (b._x ?? -99)) < 2 && Math.abs(top - (b._y ?? -99)) < 2 && alto === b._alto) return;
@@ -1498,6 +1503,7 @@ function charlar(frases, alTerminar, { clave = `charla-${NIVEL.numero}` } = {}) 
       estado.bocadilloArriba = false;
       estado.rival = null;
       estado.hablaEme = false;
+      estado.dialogo = false;
       estado.bocadilloDebajo = null;
       estado.explica = null;
       ocultarEnunciado();
@@ -1522,6 +1528,7 @@ function charlar(frases, alTerminar, { clave = `charla-${NIVEL.numero}` } = {}) 
     estado.bocadilloArriba = !!f.arriba;
     estado.rival = f.rival ?? null;
     estado.hablaEme = f.habla === 'EME';
+    estado.dialogo = frases.some((g) => g.habla === 'EME');
     estado.bocadilloDebajo = f.debajo ?? null;
     estado.huecosEnFoco = !!f.zonas?.includes('huecos');   // los huecos laten mientras se habla de ellos
     mostrarFoco(() => (f.zonas ?? []).flatMap(zona));

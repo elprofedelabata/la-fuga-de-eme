@@ -391,7 +391,7 @@ A partir de aquí, Eₚ = m·g·h con g = 9,8 y datos reales (masas, alturas, lo
 
 ### Charlas a dos (con EME)
 
-Cuando EME habla, lo hace **por turnos** y con **su propio bocadillo** (`habla: 'EME'` en la frase): sale de su boca (que se mueve mientras se escribe), debajo de él (o encima si no cabe), y lleva el borde granate. En las charlas en las que habla EME, cada bocadillo lleva arriba **el nombre de quien habla** en su color: «Eme» en naranja y «EME» en granate y con letra de imprenta. Mientras habla EME, Eme no mueve la boca. (Antes EME dejaba notas en rojo a la vez que hablaba Eme; ya no.)
+Cuando EME habla, lo hace **por turnos** y con **su propio bocadillo** (`habla: 'EME'` en la frase): sale de su boca (que se mueve mientras se escribe) y lleva el borde granate. Estilo conversación: el bocadillo de **EME va encima** de él y el de **Eme, debajo** (si no cabe, al otro lado; en la esquina de arriba o en la salida del 17, en pantallas pequeñas, el de EME acaba debajo). En las charlas en las que habla EME, cada bocadillo lleva arriba **el nombre de quien habla**, con el mismo estilo y en su color: «Eme» en naranja y «EME» en granate. Mientras habla EME, Eme no mueve la boca. (Antes EME dejaba notas en rojo a la vez que hablaba Eme; ya no.)
 
 ### Unidades del libro
 
