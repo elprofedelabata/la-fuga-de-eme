@@ -389,6 +389,10 @@ A partir de aquí, Eₚ = m·g·h con g = 9,8 y datos reales (masas, alturas, lo
 
 **Escena final del Mundo II.** Eme sale despedido del libro y aterriza en la bandeja de la tiza, al pie de la pizarra. EME, furioso, salta detrás: «¡Vuelve a tu problema!» (aunque él ya no tiene problema al que volver). Los dos ven por primera vez el borrador y la nota «Al acabar la clase, borrar todo»; EME se queda callado. Rótulo: «Mundo III · La pizarra».
 
+### Charlas a dos (con EME)
+
+Cuando EME habla, lo hace **por turnos** y con **su propio bocadillo** (`habla: 'EME'` en la frase): sale de su boca (que se mueve mientras se escribe), debajo de él (o encima si no cabe), y lleva el borde granate. En las charlas en las que habla EME, cada bocadillo lleva arriba **el nombre de quien habla** en su color: «Eme» en naranja y «EME» en granate y con letra de imprenta. Mientras habla EME, Eme no mueve la boca. (Antes EME dejaba notas en rojo a la vez que hablaba Eme; ya no.)
+
 ### Unidades del libro
 
 Por dentro todo sigue en **julitos** (la Eₚ de un cuadrito de altura) y en cuadritos; el simulador y el validador no cambian. Un nivel del libro lleva `unidades: { m, g, cuadrito }` y lo que se enseña se traduce (`js/unidades.js`):
@@ -424,7 +428,7 @@ Para que se note que se ha cambiado de mundo, el tablero del libro no es el del 
   5. El truco de la regla: se pone en julios sola («toca la regla y cambia de metros a julios: te dice la Eₚ de cada altura, ¡sin multiplicar!») y, en la frase siguiente, vuelve a metros.
   6. Las pegatinas dan la vuelta y pasan a julios.
   7. La bandera, a 1,0 m: «¿Cuántos julios tengo que perder?».
-  8. EME asoma por la esquina de arriba con una nota en rojo: «Compruebe sus unidades.» — «¿¡EME!? Me está vigilando…».
+  8. EME asoma por la esquina de arriba y dice, en su bocadillo: «Compruebe sus unidades.» — Eme: «¿¡EME!? Me está vigilando…».
 
 ### Rozamiento con μ
 
@@ -466,7 +470,7 @@ Pieza nueva del libro (`muelle: { k, x }`, forma de hueco «muelle»): una **pla
 - **Tablero:** 5 × 3, trazado de la colina con el suelo a 0,5 m (debajo cabe el muelle): bajada lisa, muelle (12), suelo (13), colina (14, cima a 1,25 m) y subida a la meta.
 - **Piezas:** muelles homologados de EME (k = 1960 N/m y 2450 N/m, los dos con x = 0,1 m: 9,8 J y 12,25 J), muelles corrientes (k = 490 N/m con x = 0,3 m: 22,05 J; k = 245 N/m con x = 0,4 m: 19,6 J); suelos de asfalto (μ = 0,4) y arena (0,6); colinas de madera (0,25) y asfalto (0,4).
 - **Solución única:** el muelle **más flojo** (k = 245 N/m, x = 0,4 m: 19,6 J), suelo de arena (8,82 J) y colina de asfalto (5,88 J): 26,95 + 19,6 = 31,85 + 8,82 + 5,88. Con los de EME nunca llega; con el de 490 N/m siempre se pasa.
-- **EME en la charla:** asoma por la esquina con sus notas en rojo («¿Muelles? Traigo los míos.», «Homologados. k = 2450 N/m.» y, ya enfadado, «Compruebe sus cuentas.»). Eme se deja impresionar por las k… hasta que cae en que **la x va al cuadrado** y los de EME casi no están comprimidos. (La nota y la cara de EME las pone cada frase: `nota`, `caraEme`.)
+- **EME en la charla:** asoma por la esquina y habla por turnos con Eme («¿Muelles? Traigo los míos. Homologados.», «k = 2450 N/m. Lo mejor de lo mejor.» y, ya enfadado, «Compruebe sus cuentas.»). Eme se deja impresionar por las k… hasta que cae en que **la x va al cuadrado** y los de EME casi no están comprimidos. (La cara de EME la pone cada frase: `caraEme`.)
 
 ### Nivel 15 · «Problema de repaso»
 
@@ -481,7 +485,7 @@ Pieza nueva del libro (`muelle: { k, x }`, forma de hueco «muelle»): una **pla
 - **Tablero:** 5 × 4 (la meta está alta), trazado nuevo **«ladera»**: caída corta, **cuesta recta muy suave** de dos casillas (7 y 8: de 3,5 m a 3,125 m en 3,0 m; pendiente 0,125), llano con un muelle (9) y subida a la bandera, a **4,5 m** (44,1 J). Sale de 3,75 m (36,75 J), donde acabó el 15.
 - **Piezas:** cuestas de hielo (μ = 0), madera (0,25) y asfalto (0,4); muelles corrientes de k = 140 N/m (x = 0,35 m: 8,575 J) y k = 245 N/m (x = 0,3 m: 11,025 J), y uno homologado de EME (k = 4900 N/m, x = 0,1 m: 24,5 J).
 - **Solución única:** cuesta de hielo y de madera, en cualquier orden (3,675 J), y el muelle de 245 N/m: 36,75 + 11,025 = 44,1 + 3,675. Con asfalto, Eme se queda en reposo a mitad de cuesta (μ = 0,4 > 0,125 y trae poca velocidad); la madera también roza más que la pendiente, pero pasa con lo que trae. Con el muelle de 140 N/m no llega; con el homologado, se pasa.
-- **Charla (primera grieta):** la ficha que sale es la del **problema de EME** («Problema 7.3. Un bloque de masa M **permanece en reposo** sobre un plano inclinado…»); «¿Este es tu problema, EME?». EME asoma: «Eso no es asunto suyo.» — «¿Nunca te has movido? ¿Ni un poquito?». Luego la física (μ · m · g · d gana a m · g · h) y el aviso: «si roza demasiado, me quedo quieto a mitad… Como él». (Una frase de la charla puede enseñar la ficha de otro problema: `ficha`; y llevar su bocadillo por debajo de una altura, `debajo: h`, o encima de Eme, `arriba`, para no tapar lo que se explica: en la frase de la cuesta, el bocadillo va debajo de la fila de los huecos.)
+- **Charla (primera grieta):** la ficha que sale es la del **problema de EME** («Problema 7.3. Un bloque de masa M **permanece en reposo** sobre un plano inclinado…»); «¿Este es tu problema, EME?». «¿Nunca te has movido? ¿Ni un poquito?» — EME asoma: «Eso no es asunto suyo.». Luego la física (μ · m · g · d gana a m · g · h) y el aviso: «si roza demasiado, me quedo quieto a mitad… Como él». (Una frase de la charla puede enseñar la ficha de otro problema: `ficha`; y llevar su bocadillo por debajo de una altura, `debajo: h`, o encima de Eme, `arriba`, para no tapar lo que se explica: en la frase de la cuesta, el bocadillo va debajo de la fila de los huecos.)
 
 ### Nivel 17 · «M contra m»
 
@@ -490,7 +494,8 @@ Pieza nueva del libro (`muelle: { k, x }`, forma de hueco «muelle»): una **pla
 - **Piezas:** suelos de hielo, madera y arena; suelos dobles de hielo y asfalto; colinas de madera, asfalto y arena.
 - **Solución única:** suelo de arena (8,82 J), suelo de hielo y colina de asfalto (5,88 J): 44,1 = 29,4 + 8,82 + 5,88. De las demás, 7 no llegan y 7 se pasan. (Para EME, todo por cinco: sale con 220,5 J… y se para en el mismo sitio.)
 - **EME corre con Eme** (`rival`): por la misma pista, **a ras de suelo y justo detrás de él**, algo más grande (la cara le asoma por detrás de Eme). Hace lo mismo que Eme en todo (si Eme se cae, él también). Va **serio** todo el recorrido; deprisa, solo se le abren un poco los ojos. En la caída casi vertical del principio va justo por encima (detrás, en la pared). Al llegar a la meta se queda derecho al principio de la repisa, donde se ha parado Eme, pasmado, mientras Eme sigue a saltitos hasta la bandera.
-- **Charla de antes** (con el bocadillo de Eme debajo de él y las notas de EME sobre su cabeza): «Le reto a una carrera.» (EME habla de usted, siempre serio) — «Peso 5,0 kg. Llegaré más lejos.» — Eme, a lo suyo: pararse en la bandera.
+- **Charla de antes** (por turnos, con los bocadillos debajo de quien habla): EME: «Le reto a una carrera.» (habla de usted, siempre serio) — Eme: «¿EME? ¿Una carrera? ¿Tú y yo?» — EME: «Peso 5,0 kg; usted, 1,0. Llegaré más lejos.» — Eme duda, pero va a lo suyo: pararse en la bandera.
+- **Salen a la vez:** desde el primer instante, EME avanza lo mismo que Eme, siempre a la misma distancia por detrás (en la salida, lo justo para no salirse del tablero).
 - **Charla de después** (`despues`: la primera vez que lo supera, antes de la hoja): «¡Hemos llegado justo al mismo sitio!» — EME: «¡Imposible! ¡Peso cinco veces más!» — «La masa se va en las cuentas, primo» — «Oye… Te ha gustado bajar, ¿eh?» — EME: «En absoluto.» (Segunda grieta. «↺ Como nuevo» del panel de desarrollo también la vuelve a poner.)
 
 ### Mundo III · La pizarra (niveles 19 a 24): el giro

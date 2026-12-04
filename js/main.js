@@ -63,7 +63,9 @@ const estado = {
   reglaVieja: false, pegatinasViejas: false,
   bocadilloArriba: false,     // en la charla: el bocadillo, encima de Eme y no a su derecha
   bocadilloDebajo: null,      // en la charla: el bocadillo, por debajo de esta altura (cuadritos)
-  rival: null,                // en la charla: la cara y la nota de EME cuando corre con Eme ({ expr, nota })
+  rival: null,                // en la charla: la cara de EME cuando corre con Eme ({ expr })
+  hablaEme: false,            // en la charla: la frase la dice EME (su bocadillo sale de su boca)
+  poseHablante: null,         // dónde está EME (lo apunta al dibujarse), para colocar su bocadillo
   explica: null,              // dibujo de la charla sobre el tablero: { tipo, t0 }
 };
 
@@ -232,11 +234,16 @@ const LETRAS_POR_SEGUNDO = 38;
 const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let dicho = null;   // { texto, letras, alTocar }
 
-/** Eme dice algo en su bocadillo. Con `alTocar`, sale «Haz clic para continuar» y tocarlo lo llama. */
-function decir(texto, { alTocar = null } = {}) {
+/**
+ * Eme (o EME, en las charlas a dos) dice algo en su bocadillo. Con `alTocar`, sale «Haz clic para
+ * continuar» y tocarlo lo llama. Con `quien`, el nombre de quien habla va arriba, en su color.
+ */
+function decir(texto, { alTocar = null, quien = null } = {}) {
   const b = $('bocadillo');
   texto = sinCortes(texto);
-  b.innerHTML = '<span class="boc-texto"></span>'
+  b.classList.toggle('de-eme', quien === 'EME');
+  b.innerHTML = (quien ? `<span class="boc-nombre${quien === 'EME' ? ' eme' : ''}">${quien}</span>` : '')
+    + '<span class="boc-texto"></span>'
     + (alTocar ? '<span class="boc-seguir"><span class="con-raton">Haz clic para continuar</span><span class="con-dedo">Toca para continuar</span>&nbsp;▸</span>' : '');
   prepararEscritura(b.querySelector('.boc-texto'), texto);   // el texto entero, invisible: ni saltos ni cortes nuevos
   dicho = { texto, letras: reducido ? texto.length : 0, alTocar };
@@ -887,7 +894,7 @@ function poseEme(w) {
       if (o.expr === 'idle') {
         const ciclo = reloj % 4.2;
         o.lid = ciclo > 3.9 && ciclo < 4.05 ? 1 : 0.12;
-        if (escribiendo()) { o.habla = 0.35 + 0.65 * Math.abs(Math.sin(reloj * 15)); o.lid = 0.12; }
+        if (escribiendo() && !estado.hablaEme) { o.habla = 0.35 + 0.65 * Math.abs(Math.sin(reloj * 15)); o.lid = 0.12; }
       }
     }
   } else {
@@ -945,6 +952,23 @@ function xBocadillo(b, pose) {
  */
 function bocadilloEnLaBoca(pose) {
   const b = $('bocadillo');
+  // Habla EME: su bocadillo va debajo de él, con el pico hacia su boca
+  if (estado.hablaEme && estado.poseHablante) {
+    const e = estado.poseHablante, alto = b.offsetHeight;
+    let top = e.cy + e.B / 2 + 14;
+    if (top + alto > H() - 4) top = e.cy - e.B / 2 - 16 - alto;    // (si no cabe debajo, encima)
+    const x = xBocadillo(b, e);
+    const modo = top > e.cy ? 'debajo' : 'arriba';
+    if (b.classList.contains(modo) && Math.abs(x - (b._x ?? -99)) < 2 && Math.abs(top - (b._y ?? -99)) < 2 && alto === b._alto) return;
+    b._x = x; b._y = top; b._alto = alto;
+    b.classList.remove('arriba', 'debajo');
+    b.classList.add(modo);
+    b.style.setProperty('--px', `${(e.cx - x).toFixed(1)}px`);
+    b.style.setProperty('--bx', `${x.toFixed(1)}px`);
+    b.style.setProperty('--by', `${(modo === 'debajo' ? top : top + alto).toFixed(1)}px`);
+    b.style.setProperty('--top', `${top.toFixed(1)}px`);
+    return;
+  }
   if (estado.bocadilloArriba) {
     const alto = b.offsetHeight;
     const top = pose.cy - pose.B / 2 - 16 - alto;
@@ -1003,6 +1027,7 @@ function pintar() {
 
   const pose = poseEme(w);
   if (!estado.sim || estado.guia) bocadilloEnLaBoca(pose);
+  estado.poseHablante = null;      // (lo vuelve a apuntar EME al dibujarse)
   marcador.style.setProperty('--h', Math.max(-0.4, Math.min(altoTablero() + 0.4, pose.h)).toFixed(3));
   // capa de Eme: el origen, en la esquina de arriba del tablero (por encima queda la «cabeza»)
   const cabeza = (H() * CABEZA) / altoTablero();
@@ -1155,8 +1180,10 @@ function dibujarExplicacion(c, w) {
     const [x1, y1] = v.px(anchoTablero(), altoTablero());
     const cx = x1 - B * 0.6 + (1 - s) * B * 1.3, cy = y1 + B * 0.62;
     c.beginPath(); c.rect(0, y1 - v.k * 1.4, x1, H() + v.k * 3); c.clip();   // asoma desde el borde del tablero
-    dibujarEme(c, cx, cy, B, { primo: true, expr: ex.cara ?? 'serio', px: -0.9, py: 0.2, seed: 8 });
-    const nota = aparece(0.8, 0.4);
+    dibujarEme(c, cx, cy, B, { primo: true, expr: ex.cara ?? 'serio', px: -0.9, py: 0.2, seed: 8, habla: hablaEme() });
+    estado.poseHablante = { cx, cy, B };
+    // (una nota en rojo, solo si la frase la pone; ahora EME habla con su propio bocadillo)
+    const nota = ex.nota ? aparece(0.8, 0.4) : 0;
     if (nota > 0) {
       c.globalAlpha = nota;
       const tam = Math.round(v.k * 0.6);
@@ -1164,7 +1191,7 @@ function dibujarExplicacion(c, w) {
       c.textAlign = 'right'; c.textBaseline = 'middle';
       const xt = cx - B * 0.62, yt = cy - B * 0.15;
       c.lineJoin = 'round'; c.lineWidth = 5; c.strokeStyle = 'rgba(255,254,249,0.95)';
-      const frase = ex.nota ?? 'Compruebe sus unidades.';
+      const frase = ex.nota;
       c.strokeText(frase, xt, yt);
       c.fillStyle = '#B4503F';
       c.fillText(frase, xt, yt);
@@ -1175,6 +1202,9 @@ function dibujarExplicacion(c, w) {
   }
   c.restore();
 }
+
+/** Lo que abre EME la boca mientras se escribe su bocadillo (0 si no habla él). */
+const hablaEme = () => (estado.hablaEme && escribiendo() ? 0.35 + 0.65 * Math.abs(Math.sin(reloj * 14)) : 0);
 
 /**
  * EME corriendo con Eme (nivel 17, «M contra m»). Como la masa se va en las cuentas, hace el
@@ -1198,10 +1228,12 @@ function dibujarRival(c, w) {
     expr = 'fast'; extra = { susto: true };
   } else {
     const q = s ? s.s : sDeX(rec, NIVEL.salidaX);
-    const minimo = sDeX(rec, B / 2 / v.k + 0.05);      // (en la salida, sin salirse del tablero)
-    // (al llegar a la meta se para justo donde se ha parado Eme, en la repisa: «al mismo sitio»;
-    // Eme sigue a saltitos hasta la bandera)
-    const m = muestra(rec, s?.estado === 'meta' ? q : Math.max(minimo, q - detras));
+    // En la salida, detrás de Eme sin salirse del tablero; y desde ahí, lo mismo que avance Eme:
+    // salen a la vez y van siempre a la misma distancia. (Al llegar a la meta se para justo donde
+    // se ha parado Eme, en la repisa: «al mismo sitio»; Eme sigue a saltitos hasta la bandera.)
+    const inicio = sDeX(rec, NIVEL.salidaX);
+    const hueco = inicio - Math.max(sDeX(rec, B / 2 / v.k + 0.05), inicio - detras);
+    const m = muestra(rec, s?.estado === 'meta' ? q : Math.max(0, q - hueco));
     ({ x, h, tx, th } = m);
     if (s?.estado === 'meta') {       // derecho, al principio de la repisa
       expr = 'gulp';
@@ -1214,7 +1246,8 @@ function dibujarRival(c, w) {
   const tl = Math.hypot(tx, th) || 1;
   const ux = tx / tl, uy = -th / tl, nx = uy, ny = -ux;
   const cx = px + nx * B / 2, cy = py + ny * B / 2;
-  dibujarEme(c, cx, cy, B, { primo: true, expr, px: 0.6, py: 0.1, seed: 8, ang: ang + Math.atan2(uy, ux), ...extra });
+  dibujarEme(c, cx, cy, B, { primo: true, expr, px: 0.6, py: 0.1, seed: 8, ang: ang + Math.atan2(uy, ux), ...extra, habla: hablaEme() });
+  estado.poseHablante = { cx, cy, B };
   // su nota, encima de la cabeza
   const nota = estado.rival?.nota;
   if (nota) {
@@ -1464,6 +1497,7 @@ function charlar(frases, alTerminar, { clave = `charla-${NIVEL.numero}` } = {}) 
       estado.huecosEnFoco = false;
       estado.bocadilloArriba = false;
       estado.rival = null;
+      estado.hablaEme = false;
       estado.bocadilloDebajo = null;
       estado.explica = null;
       ocultarEnunciado();
@@ -1487,10 +1521,13 @@ function charlar(frases, alTerminar, { clave = `charla-${NIVEL.numero}` } = {}) 
     estado.cara = { expr: f.expr ?? 'idle', px: f.px ?? 0.3, py: f.py ?? 0.3 };
     estado.bocadilloArriba = !!f.arriba;
     estado.rival = f.rival ?? null;
+    estado.hablaEme = f.habla === 'EME';
     estado.bocadilloDebajo = f.debajo ?? null;
     estado.huecosEnFoco = !!f.zonas?.includes('huecos');   // los huecos laten mientras se habla de ellos
     mostrarFoco(() => (f.zonas ?? []).flatMap(zona));
-    decir(f.texto, { alTocar: siguiente });
+    // en las charlas a dos (con EME), cada bocadillo lleva el nombre de quien habla
+    const quien = frases.some((g) => g.habla === 'EME') ? (f.habla === 'EME' ? 'EME' : 'Eme') : null;
+    decir(f.texto, { alTocar: siguiente, quien });
   };
   siguiente();
 }

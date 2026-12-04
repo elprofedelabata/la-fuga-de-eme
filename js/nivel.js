@@ -374,6 +374,7 @@ export const NIVELES = {
       { texto: 'Un truco: toca la regla y cambia de metros a julios. Así te dice la Eₚ de cada altura, ¡sin multiplicar!', expr: 'win', anim: 'reglaJ', zonas: ['regla'], px: -0.95, py: 0.2 },
       { texto: 'Las piezas tampoco quitan julitos: quitan julios. La madera, 4,9 J; el asfalto, 9,8 J; la arena, 14,7 J.', anim: 'pegatinas', zonas: ['pegatinas'], px: 0.2, py: 0.95 },
       { texto: 'La bandera está a 1,0 m de altura. ¿Cuántos julios tengo que perder por el camino?', zonas: ['meta'], px: 0.95, py: 0.3 },
+      { habla: 'EME', texto: 'Compruebe sus unidades.', expr: 'gulp', anim: 'eme', zonas: ['esquina'], px: 0.95, py: -0.5 },
       { texto: '¿¡EME!? Me está vigilando… Mejor hacemos bien las cuentas.', expr: 'gulp', anim: 'eme', zonas: ['esquina'], px: 0.95, py: -0.5 },
     ],
     piezas: [
@@ -498,11 +499,14 @@ export const NIVELES = {
     huecos: { 12: 'muelle', 13: 'suelo', 14: 'colina' },
     // EME asoma por la esquina con sus notas; Eme cae en la trampa… y se da cuenta
     charla: [
-      { texto: '¿¡EME!? ¿Otra vez tú? ¿Qué haces aquí?', expr: 'gulp', anim: 'eme', nota: '¿Muelles? Traigo los míos.', zonas: ['esquina'], px: 0.95, py: -0.5 },
-      { texto: '¡Qué constantes tan grandes! Con un muelle así saldré disparado…', expr: 'win', anim: 'eme', nota: 'Homologados. k = 2450 N/m.', zonas: ['esquina', 'pegatinas'], px: 0.2, py: 0.95 },
+      { habla: 'EME', texto: '¿Muelles? Traigo los míos. Homologados.', expr: 'gulp', anim: 'eme', zonas: ['esquina', 'pegatinas'], px: 0.95, py: -0.5 },
+      { texto: '¿¡EME!? ¿Otra vez tú? ¿Qué haces aquí?', expr: 'gulp', anim: 'eme', zonas: ['esquina'], px: 0.95, py: -0.5 },
+      { habla: 'EME', texto: 'k = 2450 N/m. Lo mejor de lo mejor.', anim: 'eme', zonas: ['esquina', 'pegatinas'], px: 0.95, py: -0.5 },
+      { texto: '¡Qué constantes tan grandes! Con un muelle así saldré disparado…', expr: 'win', anim: 'eme', zonas: ['esquina', 'pegatinas'], px: 0.2, py: 0.95 },
       { texto: 'Un muelle comprimido una distancia x guarda E\u00a0=\u00a0½\u00a0·\u00a0k\u00a0·\u00a0x². Al soltarse, me la da.', zonas: ['pegatinas', 'huecos'], px: 0.2, py: 0.95 },
       { texto: 'Un momento… La x va al cuadrado. Y los de EME casi no están comprimidos: x\u00a0=\u00a00,1\u00a0m.', expr: 'gulp', zonas: ['pegatinas'], px: 0.2, py: 0.95 },
-      { texto: 'Salgo de 2,75 m y la bandera está a 3,25 m. Esta vez, cuentas en mano.', expr: 'effort', anim: 'eme', caraEme: 'enfado', nota: 'Compruebe sus cuentas.', zonas: ['esquina', 'salida', 'meta', 'calculadora'], px: 0.95, py: 0.3 },
+      { texto: 'Salgo de 2,75 m y la bandera está a 3,25 m. Esta vez, cuentas en mano.', expr: 'effort', anim: 'eme', zonas: ['esquina', 'salida', 'meta', 'calculadora'], px: 0.95, py: 0.3 },
+      { habla: 'EME', texto: 'Compruebe sus cuentas.', expr: 'gulp', anim: 'eme', caraEme: 'enfado', zonas: ['esquina'], px: 0.95, py: -0.5 },
     ],
     piezas: [
       { id: 'muelle-eme-1960', forma: 'muelle', material: 'muelle', muelle: { k: 1960, x: 0.1 }, homologado: true, nombre: ['Muelle', 'homologado'] },
@@ -586,7 +590,8 @@ export const NIVELES = {
         ficha: { problema: '7.3', texto: 'Un bloque de masa <i>M</i> <strong>permanece en reposo</strong> sobre un plano '
           + 'inclinado. Calcule la fuerza de rozamiento.' },
         zonas: ['enunciado'], px: 0.6, py: 0.9 },
-      { texto: '¿Nunca te has movido? ¿Ni un poquito?', anim: 'eme', nota: 'Eso no es asunto suyo.', zonas: ['esquina'], px: 0.95, py: -0.5 },
+      { texto: '¿Nunca te has movido? ¿Ni un poquito?', anim: 'eme', zonas: ['esquina'], px: 0.95, py: -0.5 },
+      { habla: 'EME', texto: 'Eso no es asunto suyo.', anim: 'eme', zonas: ['esquina'], px: 0.95, py: -0.5 },
       { texto: 'Permanece en reposo… Claro: si la rampa roza mucho, μ\u00a0·\u00a0m\u00a0·\u00a0g\u00a0·\u00a0d gana a m\u00a0·\u00a0g\u00a0·\u00a0h y el bloque no baja.', expr: 'effort' },
       { texto: 'Y esta cuesta es muy suave: baja 0,375 m en 3,0 m. Si roza demasiado, me quedo quieto a mitad… Como él.', expr: 'gulp', zonas: ['huecos'], debajo: 6, px: 0.4, py: 0.95 },
       { texto: 'Luego, un muelle para subir hasta 4,5 m. ¡A calcular!', zonas: ['salida', 'meta', 'calculadora'], px: 0.95, py: 0.3 },
@@ -630,15 +635,19 @@ export const NIVELES = {
     // (μ = 0,4: 5,88 J). Para EME, todo por 5: sale con 220,5 J y pierde 73,5 J… y llega igual.
     huecos: { 17: 'suelo', 18: 'suelo', 19: 'colina' },
     charla: [
-      { texto: '¿EME? ¿Qué haces en mi salida?', expr: 'gulp', rival: { expr: 'serio', nota: 'Le reto a una carrera.' }, debajo: 7.6, px: -0.9, py: 0.2 },
-      { texto: 'Pesa cinco veces más que yo… ¿Llegará más lejos?', expr: 'gulp', rival: { expr: 'enfado', nota: 'Peso 5,0 kg. Llegaré más lejos.' }, debajo: 7.6, px: -0.9, py: 0.2 },
+      { habla: 'EME', texto: 'Le reto a una carrera.', expr: 'gulp', rival: { expr: 'serio' }, px: -0.9, py: 0.2 },
+      { texto: '¿EME? ¿Una carrera? ¿Tú y yo?', expr: 'gulp', rival: { expr: 'serio' }, debajo: 7.6, px: -0.9, py: 0.2 },
+      { habla: 'EME', texto: 'Peso 5,0 kg; usted, 1,0. Llegaré más lejos.', expr: 'gulp', rival: { expr: 'enfado' }, px: -0.9, py: 0.2 },
+      { texto: 'Pesa cinco veces más que yo… ¿Llegará más lejos?', expr: 'gulp', rival: { expr: 'serio' }, debajo: 7.6, px: -0.9, py: 0.2 },
       { texto: 'Bueno. Yo, a lo mío: pararme en la bandera, a 3,0 m. Con lo que roza cada pieza.', expr: 'effort', rival: { expr: 'serio' }, zonas: ['huecos', 'meta', 'calculadora'], debajo: 7.6, px: 0.95, py: 0.3 },
     ],
     // La primera vez que lo supera: EME no se lo cree… y Eme le pilla disfrutando
     despues: [
-      { texto: '¡Hemos llegado justo al mismo sitio!', expr: 'win', rival: { expr: 'enfado', nota: '¡Imposible! ¡Peso cinco veces más!' }, debajo: 5.2, px: -0.9, py: 0.1 },
+      { texto: '¡Hemos llegado justo al mismo sitio!', expr: 'win', rival: { expr: 'gulp' }, debajo: 5.2, px: -0.9, py: 0.1 },
+      { habla: 'EME', texto: '¡Imposible! ¡Peso cinco veces más!', expr: 'gulp', rival: { expr: 'enfado' }, px: -0.9, py: 0.1 },
       { texto: 'La masa se va en las cuentas, primo: en m\u00a0·\u00a0g\u00a0·\u00a0h y en μ\u00a0·\u00a0m\u00a0·\u00a0g\u00a0·\u00a0d va la misma m.', rival: { expr: 'gulp' }, debajo: 5.2, px: -0.9, py: 0.1 },
-      { texto: 'Oye… Te ha gustado bajar, ¿eh?', expr: 'win', rival: { expr: 'serio', nota: 'En absoluto.' }, debajo: 5.2, px: -0.9, py: 0.1 },
+      { texto: 'Oye… Te ha gustado bajar, ¿eh?', expr: 'win', rival: { expr: 'serio' }, debajo: 5.2, px: -0.9, py: 0.1 },
+      { habla: 'EME', texto: 'En absoluto.', expr: 'idle', rival: { expr: 'serio' }, px: -0.9, py: 0.1 },
     ],
     piezas: [
       { id: 'suelo-hielo', forma: 'suelo', material: 'hielo', mu: 0, nombre: ['Suelo', 'de hielo'] },
