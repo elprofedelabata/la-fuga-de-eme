@@ -638,8 +638,6 @@ export const NIVELES = {
       { habla: 'EME', texto: 'Le reto a una carrera.', expr: 'gulp', rival: { expr: 'serio' }, px: -0.9, py: 0.2 },
       { texto: '¿EME? ¿Una carrera? ¿Tú y yo?', expr: 'gulp', rival: { expr: 'serio' }, px: -0.9, py: 0.2 },
       { habla: 'EME', texto: 'Peso 5,0 kg; usted, 1,0. Llegaré más lejos.', expr: 'gulp', rival: { expr: 'enfado' }, px: -0.9, py: 0.2 },
-      { texto: 'Pesa cinco veces más que yo… ¿Llegará más lejos?', expr: 'gulp', rival: { expr: 'serio' }, px: -0.9, py: 0.2 },
-      { texto: 'Bueno. Yo, a lo mío: pararme en la bandera, a 3,0 m. Con lo que roza cada pieza.', expr: 'effort', rival: { expr: 'serio' }, zonas: ['huecos', 'meta', 'calculadora'], px: 0.95, py: 0.3 },
     ],
     // La primera vez que lo supera: EME no se lo cree… y Eme le pilla disfrutando
     despues: [

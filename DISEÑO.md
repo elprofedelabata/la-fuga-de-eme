@@ -391,7 +391,7 @@ A partir de aquí, Eₚ = m·g·h con g = 9,8 y datos reales (masas, alturas, lo
 
 ### Charlas a dos (con EME)
 
-Cuando EME habla, lo hace **por turnos** y con **su propio bocadillo** (`habla: 'EME'` en la frase): sale de su boca (que se mueve mientras se escribe) y lleva el borde granate. Estilo conversación: el bocadillo de **EME va encima** de él y el de **Eme, debajo** (si no cabe, al otro lado; en la esquina de arriba o en la salida del 17, en pantallas pequeñas, el de EME acaba debajo). En las charlas en las que habla EME, cada bocadillo lleva arriba **el nombre de quien habla**, con el mismo estilo y en su color: «Eme» en naranja y «EME» en granate. Mientras habla EME, Eme no mueve la boca. (Antes EME dejaba notas en rojo a la vez que hablaba Eme; ya no.)
+Cuando EME habla, lo hace **por turnos** y con **su propio bocadillo** (`habla: 'EME'` en la frase): sale de su boca (que se mueve mientras se escribe) y lleva el borde granate. Estilo conversación: el bocadillo de **EME va encima** de él y el de **Eme, debajo** (si no cabe, al otro lado; en la esquina de arriba o en la salida del 17, en pantallas pequeñas, el de EME acaba debajo). En las charlas en las que habla EME, cada bocadillo lleva arriba **el nombre de quien habla**, con el mismo estilo (en negrita) y en su color: «Eme» en naranja y «EME» en granate. Mientras habla EME, Eme no mueve la boca. (Antes EME dejaba notas en rojo a la vez que hablaba Eme; ya no.)
 
 ### Unidades del libro
 
@@ -494,7 +494,7 @@ Pieza nueva del libro (`muelle: { k, x }`, forma de hueco «muelle»): una **pla
 - **Piezas:** suelos de hielo, madera y arena; suelos dobles de hielo y asfalto; colinas de madera, asfalto y arena.
 - **Solución única:** suelo de arena (8,82 J), suelo de hielo y colina de asfalto (5,88 J): 44,1 = 29,4 + 8,82 + 5,88. De las demás, 7 no llegan y 7 se pasan. (Para EME, todo por cinco: sale con 220,5 J… y se para en el mismo sitio.)
 - **EME corre con Eme** (`rival`): por la misma pista, **a ras de suelo y justo detrás de él**, algo más grande (la cara le asoma por detrás de Eme). Hace lo mismo que Eme en todo (si Eme se cae, él también). Va **serio** todo el recorrido; deprisa, solo se le abren un poco los ojos. En la caída casi vertical del principio va justo por encima (detrás, en la pared). Al llegar a la meta se queda derecho al principio de la repisa, donde se ha parado Eme, pasmado, mientras Eme sigue a saltitos hasta la bandera.
-- **Charla de antes** (por turnos, con los bocadillos debajo de quien habla): EME: «Le reto a una carrera.» (habla de usted, siempre serio) — Eme: «¿EME? ¿Una carrera? ¿Tú y yo?» — EME: «Peso 5,0 kg; usted, 1,0. Llegaré más lejos.» — Eme duda, pero va a lo suyo: pararse en la bandera.
+- **Charla de antes** (por turnos, con los bocadillos debajo de quien habla): EME: «Le reto a una carrera.» (habla de usted, siempre serio) — Eme: «¿EME? ¿Una carrera? ¿Tú y yo?» — EME: «Peso 5,0 kg; usted, 1,0. Llegaré más lejos.» Y ahí acaba: sin más explicaciones, a jugar.
 - **Salen a la vez:** desde el primer instante, EME avanza lo mismo que Eme, siempre a la misma distancia por detrás (en la salida, lo justo para no salirse del tablero).
 - **Charla de después** (`despues`: la primera vez que lo supera, antes de la hoja): «¡Hemos llegado justo al mismo sitio!» — EME: «¡Imposible! ¡Peso cinco veces más!» — «La masa se va en las cuentas, primo» — «Oye… Te ha gustado bajar, ¿eh?» — EME: «En absoluto.» (Segunda grieta. «↺ Como nuevo» del panel de desarrollo también la vuelve a poner.)
 

@@ -212,7 +212,7 @@ button { font: inherit; color: inherit; }
   border: 6px solid transparent; border-bottom: 11px solid #fff; border-top: 0;
 }
 /* en las charlas a dos: el nombre de quien habla, arriba, en su color */
-.boc-nombre { display: block; margin-bottom: 1px; font-size: 0.78em; letter-spacing: 0.05em; color: var(--naranja-o); }
+.boc-nombre { display: block; margin-bottom: 1px; font-size: 0.78em; font-weight: bold; letter-spacing: 0.05em; color: var(--naranja-o); }
 .boc-nombre.eme { color: #B4503F; }
 .bocadillo.de-eme { border-color: #93392C; }
 .bocadillo.de-eme::before { border-right-color: #93392C; }
