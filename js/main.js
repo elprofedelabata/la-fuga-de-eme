@@ -12,6 +12,7 @@ import {
 import { Fantasma } from './arrastre.js';
 import { mostrarHistoria, historiaVista } from './historia.js';
 import { mostrarFinCuaderno, finCuadernoVisto } from './fin-cuaderno.js';
+import { mostrarFinLibro, finLibroVisto } from './fin-libro.js';
 import { mostrarLlegadaLibro, llegadaLibroVista } from './llegada-libro.js';
 import { mostrarInicio } from './inicio.js';
 import { arrancar } from './transicion.js';
@@ -806,7 +807,7 @@ function mostrarResultado() {
   const escapar = NIVEL.finMundo && superado;
   $('btn-al-mapa').classList.toggle('principal', superado);
   $('btn-reintentar').classList.toggle('principal', !superado);
-  $('btn-al-mapa').title = escapar ? 'Escaparse del cuaderno' : 'Volver al mapa de niveles';
+  $('btn-al-mapa').title = escapar ? `Escaparse del ${mundoDe(NIVEL.numero) === 'libro' ? 'libro' : 'cuaderno'}` : 'Volver al mapa de niveles';
   $('al-mapa-texto').textContent = escapar ? '¡A escapar!' : 'Al mapa';
   $('hoja').hidden = false;
   $('btn-reintentar').focus({ preventScroll: true });
@@ -1897,7 +1898,8 @@ function iniciar() {
       jugar: (n) => { despejar(); cargarNivel(n); },
       abrirMapa: () => { despejar(); abrirNiveles(); },
       verHistoria: () => { despejar(); mostrarHistoria(); },
-      verFin: () => { despejar(); mostrarFinCuaderno({ alTerminar: () => abrirNiveles({ recien: 'libro' }) }); },
+      verFin: () => { despejar(); verFinMundo('cuaderno'); },
+      verFinLibro: () => { despejar(); verFinMundo('libro'); },
       verLlegada: () => { despejar(); verEscenaMundo('libro'); },
     }));
   }
@@ -1926,7 +1928,7 @@ function iniciar() {
   $('btn-reintentar').addEventListener('click', volverAMontar);
   $('btn-al-mapa').addEventListener('click', () => {
     if (NIVEL.finMundo && estrellasDe(NIVEL.numero) > 0) {   // final del mundo: la escena y, después, el mapa
-      mostrarFinCuaderno({ alTerminar: () => abrirNiveles({ recien: 'libro' }) });
+      verFinMundo(mundoDe(NIVEL.numero));
       return;
     }
     abrirNiveles({ ir: mundoDe(NIVEL.numero) });
@@ -1934,12 +1936,14 @@ function iniciar() {
   $('btn-menu').addEventListener('click', () => {
     $('acerca').returnValue = '';
     $('btn-ver-fin1').hidden = !finCuadernoVisto();   // solo cuando ya se ha visto
+    $('btn-ver-fin2').hidden = !finLibroVisto();
     $('btn-ver-libro').hidden = !llegadaLibroVista();
     $('acerca').showModal();
   });
   $('acerca').addEventListener('close', () => {
     if ($('acerca').returnValue === 'historia') mostrarHistoria();
     if ($('acerca').returnValue === 'fin1') mostrarFinCuaderno();
+    if ($('acerca').returnValue === 'fin2') mostrarFinLibro();
     if ($('acerca').returnValue === 'libro') mostrarLlegadaLibro();
     if ($('acerca').returnValue === 'niveles') abrirNiveles({ ir: mundoDe(NIVEL.numero) });
     if ($('acerca').returnValue === 'opciones') abrirOpciones();
@@ -1964,6 +1968,12 @@ function iniciar() {
 function abrirInicio() {
   // JUGAR: la primera vez, la historia (que termina contando el plan) y luego el mapa de niveles
   mostrarInicio({ alJugar: () => (historiaVista() ? abrirNiveles() : mostrarHistoria({ alTerminar: abrirNiveles })) });
+}
+
+/** La escena del final de un mundo y, después, el mapa con el mundo siguiente recién abierto. */
+function verFinMundo(id) {
+  if (id === 'cuaderno') mostrarFinCuaderno({ alTerminar: () => abrirNiveles({ recien: 'libro' }) });
+  if (id === 'libro') mostrarFinLibro({ alTerminar: () => abrirNiveles({ recien: 'pizarra' }) });
 }
 
 /** Las escenas de entrada de los mundos: si ya se han visto y su primer nivel. */

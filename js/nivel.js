@@ -668,6 +668,7 @@ export const NIVELES = {
   18: {
     numero: 18,
     titulo: 'El choque',
+    finMundo: true,        // al superarlo, «¡A escapar!» lanza el final del libro
     frase: 'EME en la salida… Habrá que apartarlo.',
     unidades: { m: 1.0, g: 9.8, cuadrito: 0.5 },
     enunciado: {

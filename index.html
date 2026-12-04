@@ -30,16 +30,17 @@
       "./js/arrastre.js": "./js/arrastre.js?v=ebaf139f",
       "./js/bienvenida.js": "./js/bienvenida.js?v=6a0dfa88",
       "./js/calculadora.js": "./js/calculadora.js?v=88b5b010",
-      "./js/dev.js": "./js/dev.js?v=019e05d2",
+      "./js/dev.js": "./js/dev.js?v=29edef42",
       "./js/dibujo.js": "./js/dibujo.js?v=446886f5",
       "./js/escritura.js": "./js/escritura.js?v=d96bef86",
       "./js/fin-cuaderno.js": "./js/fin-cuaderno.js?v=9559b692",
+      "./js/fin-libro.js": "./js/fin-libro.js?v=677b3591",
       "./js/foco.js": "./js/foco.js?v=0a150992",
       "./js/historia.js": "./js/historia.js?v=70bc1437",
       "./js/inicio.js": "./js/inicio.js?v=7fcb3ae0",
       "./js/llegada-libro.js": "./js/llegada-libro.js?v=65f859db",
-      "./js/main.js": "./js/main.js?v=a0508c9f",
-      "./js/nivel.js": "./js/nivel.js?v=40700b90",
+      "./js/main.js": "./js/main.js?v=b3d4494d",
+      "./js/nivel.js": "./js/nivel.js?v=a4a5a37e",
       "./js/niveles.js": "./js/niveles.js?v=4f97d668",
       "./js/opciones.js": "./js/opciones.js?v=d62a3428",
       "./js/pista.js": "./js/pista.js?v=fcaabfe9",
@@ -51,7 +52,7 @@
   }
   </script>
   <!-- /versiones -->
-  <link rel="modulepreload" href="js/nivel.js?v=40700b90">
+  <link rel="modulepreload" href="js/nivel.js?v=a4a5a37e">
   <link rel="modulepreload" href="js/pista.js?v=fcaabfe9">
   <link rel="modulepreload" href="js/dibujo.js?v=446886f5">
   <link rel="modulepreload" href="js/arrastre.js?v=ebaf139f">
@@ -60,11 +61,12 @@
   <link rel="modulepreload" href="js/escritura.js?v=d96bef86">
   <link rel="modulepreload" href="js/fin-cuaderno.js?v=9559b692">
   <link rel="modulepreload" href="js/llegada-libro.js?v=65f859db">
+  <link rel="modulepreload" href="js/fin-libro.js?v=677b3591">
   <link rel="modulepreload" href="js/inicio.js?v=7fcb3ae0">
   <link rel="modulepreload" href="js/niveles.js?v=4f97d668">
   <link rel="modulepreload" href="js/progreso.js?v=2889ee73">
   <link rel="modulepreload" href="js/opciones.js?v=d62a3428">
-  <script type="module" src="js/main.js?v=a0508c9f"></script>
+  <script type="module" src="js/main.js?v=b3d4494d"></script>
 </head>
 <body>
   <!-- Pantalla de carga: tapa el juego al menos 2 s, mientras se cargan fuentes y módulos -->
@@ -214,6 +216,7 @@
       <button class="btn" id="btn-menu-opciones" value="opciones">Opciones</button>
       <button class="btn" id="btn-ver-historia" value="historia">Ver la historia</button>
       <button class="btn" id="btn-ver-fin1" value="fin1" hidden>Ver el final del cuaderno</button>
+      <button class="btn" id="btn-ver-fin2" value="fin2" hidden>Ver el final del libro</button>
       <button class="btn" id="btn-ver-libro" value="libro" hidden>Ver la llegada al libro</button>
       <button class="btn principal">¡Vamos!</button>
     </form>

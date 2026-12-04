@@ -513,7 +513,18 @@ Mecánica nueva del libro (`choque: { x, M }` en el nivel): EME, de masa M, espe
 - **Piezas:** muelles de k = 392 N/m (x = 0,5 m: 49 J), 430 N/m (x = 0,7 m: 105,35 J) y 600 N/m (x = 0,7 m: 147 J), y uno homologado de EME (24,5 J); suelos de madera (μ = 0,25), asfalto (0,4) y arena (0,6).
 - **Solución única:** muelle de 430 N/m y suelo de madera. Al revés: la madera les quita 0,25 · 6,0 · 9,8 · 1,5 = 22,05 J → eso es lo que les queda tras el choque → Eme traía seis veces más, 132,3 J → la caída da 26,95 J → el muelle, 105,35 J. En el choque se pierden 110,25 J. (Rozar antes del choque apenas se notaría: el choque divide la velocidad entre 6 y la energía por kilo entre 36; por eso el rozamiento va después, sobre los dos.)
 - **Charla** (por turnos): EME: «De aquí no pasa. Vuelva a su problema.» — Eme: «¿Y si te empujo? Si choco contigo… ¡salimos los dos!» — EME: «Peso 5,0 kg. No me moverá.» — Eme explica m · v = (m + M) · v′, que irán a 1/6 de su velocidad y que solo les quedará 1/6 de su energía cinética («necesito un muelle muy fuerte») — «Juntos tenemos que pararnos justo en la salida. ¡A calcular… al revés!».
-- Pendiente: la **escena final del Mundo II** (la tercera grieta: el «Problema 7.3» vacío, la bandeja de la tiza, el borrador).
+- Es el **último nivel del libro** (`finMundo`): al superarlo, «¡A escapar!» lanza la escena final del Mundo II.
+
+### Final del Mundo II: «El final del libro»
+
+Escena (`js/fin-libro.js`, con el reproductor de la historia) que sale al pulsar «¡A escapar!» en el nivel 18. Se recuerda (`fuga-eme-fin-libro-visto`) y, una vez vista, se puede volver a ver desde el menú («Ver el final del libro») y desde el panel de desarrollo.
+
+1. **Fuera de su problema.** En la página, el «Problema 7.3» se ha quedado vacío: solo queda la silueta punteada de EME, con una «M» tenue. Los dos, pegados por el choque, resbalan hasta el borde de la página. «El choque sacó a EME de su problema…»
+2. **La caída.** «…y los dos cayeron del libro.» Caen dando vueltas desde el borde de la mesa.
+3. **La bandeja de la tiza.** Aterrizan en la bandeja, al pie de la pizarra (con restos de la clase a tiza y el borrador en la bandeja). «Fueron a caer en la bandeja de la tiza.» Eme, mareado: «¡Uf…!».
+4. **La tercera grieta.** EME, enfadado: «¡Vuelva a su problema!» — Eme: «¿Y tú? ¿Adónde vuelves tú?». EME se queda sin respuesta.
+5. **El borrador.** En la esquina de la pizarra, a tiza: «Al acabar la clase, borrar todo.». Los dos lo miran; el borrador, más cerca. Silencio.
+6. **El reto.** Cartel «Mundo III · La pizarra». Botón **«¡A la pizarra!»**, que lleva al mapa con el Mundo III recién abierto.
 
 ### Mundo III · La pizarra (niveles 19 a 24): el giro
 
