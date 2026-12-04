@@ -600,6 +600,56 @@ export const NIVELES = {
       { id: 'muelle-eme-4900', forma: 'muelle', material: 'muelle', muelle: { k: 4900, x: 0.1 }, homologado: true, nombre: ['Muelle', 'homologado'] },
     ],
   },
+
+  // «M contra m»: EME (M = 5,0 kg) echa una carrera a Eme (m = 1,0 kg) por la misma pista. Solo
+  // hay gravedad y rozamiento (sin muelles ni escaleras, que dan julios fijos y ahí la masa sí
+  // contaría): m · g · h y μ · m · g · d llevan la misma m, así que EME hace exactamente el mismo
+  // recorrido y se para en el mismo sitio. Segunda grieta: mientras desliza deprisa, EME sonríe.
+  17: {
+    numero: 17,
+    titulo: 'M contra m',
+    frase: '¿Una carrera contra EME? Él pesa cinco veces más…',
+    unidades: { m: 1.0, g: 9.8, cuadrito: 0.5 },
+    enunciado: {
+      problema: '7.17',
+      texto: 'Dos bloques, uno de masa <i>m</i> = 1,0 kg y otro de masa <i>M</i> = 5,0 kg, parten del reposo a 4,5 m '
+        + 'de altura por la misma pista: dos tramos de suelo y una colina con rozamiento. ¿Qué superficies hay que poner '
+        + 'para que el de 1,0 kg se pare en la bandera, a 3,0 m? ¿Dónde se parará el de 5,0 kg? Dato: <i>g</i> = 9,8 m/s².',
+    },
+    rival: { masa: 5.0 },  // EME corre con Eme
+    columnas: 5,
+    filas: 4,              // sale de arriba: el tablero mide 6 m
+    trazado: 'colina',
+    suelo: 0.5,            // el suelo, a 0,25 m
+    cima: 2.5,             // la cima de la colina, a 1,25 m
+    energia: 9,            // empieza donde acabó el nivel 16: a 4,5 m (44,1 J)
+    salidaX: 1.0,
+    meta: { altura: 6, bandera: 14.55 },     // 3,0 m: 29,4 J. Hay que perder 14,7 J.
+    // Solución única: suelo de arena (μ = 0,6: 8,82 J), suelo de hielo (0 J) y colina de asfalto
+    // (μ = 0,4: 5,88 J). Para EME, todo por 5: sale con 220,5 J y pierde 73,5 J… y llega igual.
+    huecos: { 17: 'suelo', 18: 'suelo', 19: 'colina' },
+    charla: [
+      { texto: '¿EME? ¿Qué haces en mi salida?', expr: 'gulp', rival: { expr: 'serio', nota: 'Una carrera, primo.' }, debajo: 7.6, px: -0.9, py: 0.2 },
+      { texto: 'Pesa cinco veces más que yo… ¿Llegará más lejos?', expr: 'gulp', rival: { expr: 'enfado', nota: 'Peso 5,0 kg. Llegaré más lejos.' }, debajo: 7.6, px: -0.9, py: 0.2 },
+      { texto: 'Bueno. Yo, a lo mío: pararme en la bandera, a 3,0 m. Con lo que roza cada pieza.', expr: 'effort', rival: { expr: 'serio' }, zonas: ['huecos', 'meta', 'calculadora'], debajo: 7.6, px: 0.95, py: 0.3 },
+    ],
+    // La primera vez que lo supera: EME no se lo cree… y Eme le pilla sonriendo
+    despues: [
+      { texto: '¡Hemos llegado justo al mismo sitio!', expr: 'win', rival: { expr: 'enfado', nota: '¡Imposible! ¡Peso cinco veces más!' }, debajo: 5.2, px: -0.9, py: 0.1 },
+      { texto: 'La masa se va en las cuentas, primo: en m\u00a0·\u00a0g\u00a0·\u00a0h y en μ\u00a0·\u00a0m\u00a0·\u00a0g\u00a0·\u00a0d va la misma m.', rival: { expr: 'gulp' }, debajo: 5.2, px: -0.9, py: 0.1 },
+      { texto: 'Oye… ¿Has sonreído al bajar?', expr: 'gulp', rival: { expr: 'serio', nota: 'Yo no sonrío.' }, debajo: 5.2, px: -0.9, py: 0.1 },
+    ],
+    piezas: [
+      { id: 'suelo-hielo', forma: 'suelo', material: 'hielo', mu: 0, nombre: ['Suelo', 'de hielo'] },
+      { id: 'suelo-madera', forma: 'suelo', material: 'madera', mu: 0.25, nombre: ['Suelo', 'de madera'] },
+      { id: 'suelo-arena', forma: 'suelo', material: 'arena', mu: 0.6, nombre: ['Suelo', 'de arena'] },
+      { id: 'suelo-doble-hielo', forma: 'suelo', doble: 'h', material: 'hielo', mu: 0, nombre: ['Suelo doble', 'de hielo'] },
+      { id: 'suelo-doble-asfalto', forma: 'suelo', doble: 'h', material: 'asfalto', mu: 0.4, nombre: ['Suelo doble', 'de asfalto'] },
+      { id: 'colina-madera', forma: 'colina', material: 'madera', mu: 0.25, nombre: ['Colina', 'de madera'] },
+      { id: 'colina-asfalto', forma: 'colina', material: 'asfalto', mu: 0.4, nombre: ['Colina', 'de asfalto'] },
+      { id: 'colina-arena', forma: 'colina', material: 'arena', mu: 0.6, nombre: ['Colina', 'de arena'] },
+    ],
+  },
 };
 
 /**

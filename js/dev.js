@@ -25,6 +25,7 @@ function marcar(n, superado) {
 function comoNuevo(n) {
   marcar(n, false);
   quitar(`fuga-eme-charla-${n}-vista`);
+  quitar(`fuga-eme-despues-${n}-vista`);
   if (NIVELES[n]?.bienvenida) quitar('fuga-eme-bienvenida-vista');
 }
 
@@ -94,7 +95,7 @@ export function iniciarDev({ jugar, abrirMapa, verHistoria, verFin, verLlegada }
       case 'todos': guardarProgreso(Object.fromEntries(niveles().map((k) => [k, 1]))); pintar(); aviso('Todos superados'); return;
       case 'ninguno': guardarProgreso({}); pintar(); aviso('Sin estrellas'); return;
       case 'ayudas':
-        niveles().forEach((k) => quitar(`fuga-eme-charla-${k}-vista`));
+        niveles().forEach((k) => { quitar(`fuga-eme-charla-${k}-vista`); quitar(`fuga-eme-despues-${k}-vista`); });
         quitar('fuga-eme-bienvenida-vista');
         aviso('Las ayudas volverán a salir');
         return;

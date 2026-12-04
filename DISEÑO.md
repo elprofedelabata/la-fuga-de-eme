@@ -384,7 +384,7 @@ A partir de aquí, Eₚ = m·g·h con g = 9,8 y datos reales (masas, alturas, lo
 4. **«Muelle homologado»** (14). Hecho: ver «Nivel 14» más abajo. Muelles con ½·k·x². EME deja en la bandeja muelles «homologados», de k enorme y casi sin comprimir, que no dan lo justo.
 5. **«Problema de repaso»** (15). Hecho: ver «Nivel 15» más abajo. Un nivel normal con lo que ya hay (μ en cuestas y escalera mecánica). (El transportador y las piezas giratorias quedan para más adelante.)
 6. **«En reposo»** (16). Hecho: ver «Nivel 16» más abajo. Una cuesta muy suave donde, si roza demasiado, Eme se queda en reposo… como EME (primera grieta). (Los ventiladores de «La rata del margen» quedan para más adelante.)
-7. **«M contra m»** (17). EME echa una carrera para cortarle el paso. Nivel trampa: con mucha más masa, llega exactamente igual de lejos. «¡Imposible! ¡Yo peso mucho más!» — «La masa se va en las cuentas, primo». EME sale humillado… y, por un instante, ha sonreído al deslizar (segunda grieta).
+7. **«M contra m»** (17). Hecho: ver «Nivel 17» más abajo. EME echa una carrera y llega exactamente igual de lejos: la masa se va en las cuentas. Segunda grieta: sonríe al deslizar.
 8. **«El choque»** (18). Final del libro. EME bloquea la salida con su cuerpo y Eme tiene que usar un **choque** (momento lineal; en uno inelástico parte de la energía se va en calor) para apartarlo y saltar. El choque saca a EME de su problema: se queda sin sitio (tercera grieta).
 
 **Escena final del Mundo II.** Eme sale despedido del libro y aterriza en la bandeja de la tiza, al pie de la pizarra. EME, furioso, salta detrás: «¡Vuelve a tu problema!» (aunque él ya no tiene problema al que volver). Los dos ven por primera vez el borrador y la nota «Al acabar la clase, borrar todo»; EME se queda callado. Rótulo: «Mundo III · La pizarra».
@@ -482,6 +482,16 @@ Pieza nueva del libro (`muelle: { k, x }`, forma de hueco «muelle»): una **pla
 - **Piezas:** cuestas de hielo (μ = 0), madera (0,25) y asfalto (0,4); muelles corrientes de k = 140 N/m (x = 0,35 m: 8,575 J) y k = 245 N/m (x = 0,3 m: 11,025 J), y uno homologado de EME (k = 4900 N/m, x = 0,1 m: 24,5 J).
 - **Solución única:** cuesta de hielo y de madera, en cualquier orden (3,675 J), y el muelle de 245 N/m: 36,75 + 11,025 = 44,1 + 3,675. Con asfalto, Eme se queda en reposo a mitad de cuesta (μ = 0,4 > 0,125 y trae poca velocidad); la madera también roza más que la pendiente, pero pasa con lo que trae. Con el muelle de 140 N/m no llega; con el homologado, se pasa.
 - **Charla (primera grieta):** la ficha que sale es la del **problema de EME** («Problema 7.3. Un bloque de masa M **permanece en reposo** sobre un plano inclinado…»); «¿Este es tu problema, EME?». EME asoma: «Eso no es asunto suyo.» — «¿Nunca te has movido? ¿Ni un poquito?». Luego la física (μ · m · g · d gana a m · g · h) y el aviso: «si roza demasiado, me quedo quieto a mitad… Como él». (Una frase de la charla puede enseñar la ficha de otro problema: `ficha`; y llevar su bocadillo por debajo de una altura, `debajo: h`, o encima de Eme, `arriba`, para no tapar lo que se explica: en la frase de la cuesta, el bocadillo va debajo de la fila de los huecos.)
+
+### Nivel 17 · «M contra m»
+
+- **La física:** solo hay gravedad y rozamiento (sin muelles ni escaleras, que dan julios fijos y ahí la masa sí contaría). m · g · h y μ · m · g · d llevan la misma m: un bloque de 5,0 kg hace exactamente el mismo recorrido que uno de 1,0 kg.
+- **Tablero:** 5 × 4, trazado de la colina: caída desde 4,5 m (donde acabó el 16) hasta el suelo, dos suelos (17 y 18; caben dobles), colina (19, cima a 1,25 m) y subida a la bandera, a **3,0 m** (hay que perder 14,7 J).
+- **Piezas:** suelos de hielo, madera y arena; suelos dobles de hielo y asfalto; colinas de madera, asfalto y arena.
+- **Solución única:** suelo de arena (8,82 J), suelo de hielo y colina de asfalto (5,88 J): 44,1 = 29,4 + 8,82 + 5,88. De las demás, 7 no llegan y 7 se pasan. (Para EME, todo por cinco: sale con 220,5 J… y se para en el mismo sitio.)
+- **EME corre con Eme** (`rival`): va por su propio **carril**, una pista paralela en discontinua un poco por encima de la de Eme (así se le ve entero sin que flote), en el mismo punto del recorrido, algo más grande y un poco por detrás. Hace lo mismo que Eme en todo (si Eme se cae, él también). Mientras desliza deprisa, **sonríe**; al pararse, se queda pasmado.
+- **Charla de antes** (con el bocadillo de Eme debajo de él y las notas de EME sobre su cabeza): «Una carrera, primo.» — «Peso 5,0 kg. Llegaré más lejos.» — Eme, a lo suyo: pararse en la bandera.
+- **Charla de después** (`despues`: la primera vez que lo supera, antes de la hoja): «¡Hemos llegado justo al mismo sitio!» — EME: «¡Imposible! ¡Peso cinco veces más!» — «La masa se va en las cuentas, primo» — «Oye… ¿Has sonreído al bajar?» — EME: «Yo no sonrío.» (Segunda grieta. «↺ Como nuevo» del panel de desarrollo también la vuelve a poner.)
 
 ### Mundo III · La pizarra (niveles 19 a 24): el giro
 

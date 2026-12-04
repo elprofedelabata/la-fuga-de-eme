@@ -195,20 +195,20 @@ button { font: inherit; color: inherit; }
 }
 /* encima de Eme: el pico sale de abajo, hacia su cabeza */
 .bocadillo.arriba::before {
-  left: 16px; top: auto; bottom: -14px;
+  left: clamp(8px, calc(var(--px, 24px) - 8px), calc(100% - 30px)); top: auto; bottom: -14px;
   border: 8px solid transparent; border-top: 14px solid var(--lapiz); border-bottom: 0;
 }
 .bocadillo.arriba::after {
-  left: 18px; top: auto; bottom: -10px;
+  left: clamp(10px, calc(var(--px, 24px) - 6px), calc(100% - 28px)); top: auto; bottom: -10px;
   border: 6px solid transparent; border-top: 11px solid #fff; border-bottom: 0;
 }
 /* debajo de lo que se explica: el pico sale de arriba, hacia Eme */
 .bocadillo.debajo::before {
-  left: 16px; top: -14px;
+  left: clamp(8px, calc(var(--px, 24px) - 8px), calc(100% - 30px)); top: -14px;
   border: 8px solid transparent; border-bottom: 14px solid var(--lapiz); border-top: 0;
 }
 .bocadillo.debajo::after {
-  left: 18px; top: -10px;
+  left: clamp(10px, calc(var(--px, 24px) - 6px), calc(100% - 28px)); top: -10px;
   border: 6px solid transparent; border-bottom: 11px solid #fff; border-top: 0;
 }
 .bocadillo.oculto { opacity: 0; pointer-events: none; }
