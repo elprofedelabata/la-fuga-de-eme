@@ -94,6 +94,66 @@ function dibujarBorrador(ctx, x, y, escala = 1) {
   ctx.restore();
 }
 
+/** Una goma de borrar (rosa y azul), apoyada en (x, yBase); `aplasta` (0-1) la achata al rebotar. */
+function goma(ctx, x, y, aplasta = 0) {
+  const w = 150 * (1 + aplasta * 0.12), h = 40 * (1 - aplasta * 0.35);
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.fillStyle = 'rgba(60,40,20,0.2)'; ctx.fillRect(-w / 2 + 5, -h + 6, w, h);
+  const r = 9;
+  ctx.fillStyle = '#f2a7b8'; ctx.beginPath(); ctx.roundRect(-w / 2, -h, w * 0.6, h, [r, 0, 0, r]); ctx.fill();
+  ctx.fillStyle = '#7fa6d8'; ctx.beginPath(); ctx.roundRect(-w / 2 + w * 0.6, -h, w * 0.4, h, [0, r, r, 0]); ctx.fill();
+  ctx.strokeStyle = C.lapiz; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(-w / 2, -h, w, h, r); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-w / 2 + w * 0.6, -h); ctx.lineTo(-w / 2 + w * 0.6, 0); ctx.stroke();
+  ctx.font = `bold ${Math.round(11 * (1 - aplasta * 0.3))}px ${IMPRENTA}`; ctx.fillStyle = 'rgba(255,255,255,0.85)';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('GOMA', -w / 2 + w * 0.3, -h / 2);
+  ctx.restore();
+}
+
+/** El bote de los lápices: un vaso de cartón con lápices de colores, apoyado en (x, yBase). */
+function bote(ctx, x, y, tiembla = 0) {
+  ctx.save();
+  ctx.translate(x + tiembla, y);
+  for (const [dx, alto, col, ang] of [[-22, 150, '#e5533d', -0.12], [-6, 175, '#3d8f5a', -0.04], [10, 160, '#f2a33a', 0.05], [24, 140, '#3d6a99', 0.13]]) {
+    ctx.save();
+    ctx.translate(dx, -60);
+    ctx.rotate(ang);
+    ctx.fillStyle = col; ctx.fillRect(-5, -(alto - 60), 10, alto - 60);
+    ctx.strokeStyle = C.lapiz; ctx.lineWidth = 1.4; ctx.strokeRect(-5, -(alto - 60), 10, alto - 60);
+    ctx.fillStyle = '#f3d6a8'; trazar(ctx, [[-5, -(alto - 60)], [5, -(alto - 60)], [0, -(alto - 60) - 16]], true); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+  ctx.fillStyle = 'rgba(60,40,20,0.2)'; ctx.fillRect(-40, -96, 86, 102);
+  ctx.fillStyle = '#c9a477'; ctx.fillRect(-44, -100, 88, 100);
+  ctx.strokeStyle = C.lapiz; ctx.lineWidth = 2; ctx.strokeRect(-44, -100, 88, 100);
+  ctx.strokeStyle = 'rgba(120,80,40,0.45)'; ctx.lineWidth = 1.2;
+  for (const yy of [-78, -54, -30]) { ctx.beginPath(); ctx.moveTo(-44, yy); ctx.lineTo(44, yy + 2); ctx.stroke(); }
+  ctx.restore();
+}
+
+/** Un golpe: una estrella con su onomatopeya. */
+function golpe(ctx, x, y, s, alfa) {
+  if (alfa <= 0) return;
+  ctx.save();
+  ctx.globalAlpha = alfa;
+  ctx.translate(x, y);
+  ctx.beginPath();
+  for (let i = 0; i < 16; i++) {
+    const r = i % 2 ? 16 : 30, a = (i * Math.PI) / 8;
+    ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+  }
+  ctx.closePath();
+  ctx.fillStyle = '#fff3b0'; ctx.fill();
+  ctx.strokeStyle = C.lapiz; ctx.lineWidth = 1.6; ctx.stroke();
+  ctx.font = `bold 17px ${FUENTE}`; ctx.fillStyle = C.lapiz; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(s, 0, 1);
+  ctx.restore();
+}
+
+/** Fondo de la caída: la pared del aula. */
+const pared = (ctx) => { ctx.fillStyle = '#e9e2d2'; ctx.fillRect(0, 0, 400, 300); };
+
 /** Movimiento de la boca mientras se escribe un bocadillo (de `desde` a `desde + dura`). */
 const habla = (t, desde, dura = 1.2) => (!reducido && t > desde && t < desde + dura ? 0.35 + 0.65 * Math.abs(Math.sin(t * 14)) : 0);
 
@@ -139,8 +199,51 @@ const ESCENAS = [
       dibujarEme(ctx, x - 20, y - 30, 36, { expr: 'fast', susto: true, seed: 4, ang: -t * 4 });
     },
   },
-  {   // 3 · la bandeja de la tiza
-    textos: [{ s: 'Fueron a caer en la bandeja de la tiza.', x: 200, y: 40, tam: 17, estilo: 'mano', color: TIZA, alin: 'center', desde: 1.6 }],
+  {   // 3 · ¡boing! rebotan en una goma de borrar
+    textos: [{ s: 'Rebotaron en una goma de borrar…', x: 200, y: 36, tam: 18, estilo: 'mano', color: NOTA, alin: 'center', desde: 0.2 }],
+    dur: 3.4,
+    dibujar(ctx, t) {
+      pared(ctx);
+      ctx.fillStyle = '#b98d5e'; ctx.fillRect(0, 262, 400, 38);       // la mesa
+      lapiz(ctx, [[0, 262], [400, 262]], { ancho: 1.6, doble: false, amp: 0.3 });
+      // caen hasta la goma (t = 0,9), la aplastan y salen despedidos hacia la derecha
+      const impacto = 0.9, u = t - impacto;
+      const aplasta = reducido ? 0 : u > 0 && u < 0.3 ? Math.sin((u / 0.3) * Math.PI) : 0;
+      goma(ctx, 190, 262, aplasta);
+      const cima = 262 - 40 * (1 - aplasta * 0.35);
+      let x, y, giro;
+      if (u < 0) { x = 170; y = cima - 300 * (u / impacto) * (u / impacto); giro = t * 3; }
+      else { x = 170 + 150 * u; y = cima - 230 * u + 130 * u * u; giro = t * 5; }
+      if (reducido) { x = 200; y = cima - 60; }
+      dibujarEme(ctx, x + 32, y - 31, 54, { primo: true, expr: 'fast', susto: true, seed: 8, ang: giro });
+      dibujarEme(ctx, x - 24, y - 24, 36, { expr: 'fast', susto: true, seed: 4, ang: -giro });
+      golpe(ctx, 190, cima - 6, '¡Boing!', u > 0 && u < 0.9 ? 1 - u / 0.9 : 0);
+    },
+  },
+  {   // 4 · ¡clonc! se estrellan contra el bote de los lápices
+    textos: [{ s: '…se estrellaron contra el bote de los lápices…', x: 200, y: 36, tam: 17, estilo: 'mano', color: NOTA, alin: 'center', desde: 0.2 }],
+    dur: 3.4,
+    dibujar(ctx, t) {
+      pared(ctx);
+      // una balda en la pared, con el bote encima (caen por el lado, sin balda debajo)
+      ctx.fillStyle = 'rgba(60,40,20,0.2)'; ctx.fillRect(222, 274, 178, 6);
+      ctx.fillStyle = '#b98d5e'; ctx.fillRect(215, 262, 185, 12);
+      ctx.strokeStyle = C.lapiz; ctx.lineWidth = 1.6; ctx.strokeRect(215, 262, 185, 12);
+      ctx.fillStyle = '#8b6a45'; trazar(ctx, [[240, 274], [252, 274], [240, 296]], true); ctx.fill(); ctx.stroke();
+      // llegan volando por la izquierda, chocan con el bote (t = 0,8) y rebotan hacia abajo
+      const impacto = 0.8, u = t - impacto;
+      bote(ctx, 300, 262, !reducido && u > 0 && u < 0.4 ? Math.sin(u * 60) * 4 * (1 - u / 0.4) : 0);
+      let x, y, giro;
+      if (u < 0) { x = -40 + 270 * (t / impacto); y = 120 + 40 * (t / impacto); giro = t * 4; }
+      else { x = 230 - 120 * u; y = 160 - 60 * u + 160 * u * u; giro = -t * 6; }
+      if (reducido) { x = 200; y = 160; }
+      dibujarEme(ctx, x, y, 54, { primo: true, expr: 'fast', susto: true, seed: 8, ang: giro });
+      dibujarEme(ctx, x - 46, y + 8, 36, { expr: 'fast', susto: true, seed: 4, ang: -giro });
+      golpe(ctx, 252, 150, '¡Clonc!', u > 0 && u < 0.9 ? 1 - u / 0.9 : 0);
+    },
+  },
+  {   // 5 · la bandeja de la tiza
+    textos: [{ s: '…y fueron a caer en la bandeja de la tiza.', x: 200, y: 40, tam: 17, estilo: 'mano', color: TIZA, alin: 'center', desde: 1.6 }],
     dur: 4.4,
     dibujar(ctx, t) {
       pizarra(ctx);
@@ -157,7 +260,7 @@ const ESCENAS = [
       bocadillo(ctx, 28, 160, '¡Uf…!', suave(2.8, 3.1, t), { a: bocaEme(), largo: 16 });
     },
   },
-  {   // 4 · «¡Vuelva a su problema!»
+  {   // 6 · «¡Vuelva a su problema!»
     textos: [],
     dur: 6.6,
     dibujar(ctx, t) {
@@ -169,7 +272,7 @@ const ESCENAS = [
       else bocadillo(ctx, 26, 150, '¿Y tú? ¿Adónde vuelves tú?', suave(3.1, 3.4, t), { max: 110, a: bocaEme() });
     },
   },
-  {   // 5 · el borrador
+  {   // 7 · el borrador
     textos: [
       { s: 'Al acabar la clase,', x: 250, y: 44, tam: 17, estilo: 'mano', color: TIZA, rot: -0.04, desde: 0.6 },
       { s: 'borrar todo.', x: 262, y: 66, tam: 17, estilo: 'mano', color: TIZA, rot: -0.04 },
@@ -186,7 +289,7 @@ const ESCENAS = [
       bocadillo(ctx, 262, 150, '…', suave(4.2, 4.5, t), { a: bocaPrimo() });
     },
   },
-  {   // 6 · el reto
+  {   // 8 · el reto
     textos: [
       { s: 'Mundo III · La pizarra', x: 200, y: 64, tam: 24, estilo: 'mano', color: C.lapiz, alin: 'center', marca: true, desde: 0.6 },
     ],

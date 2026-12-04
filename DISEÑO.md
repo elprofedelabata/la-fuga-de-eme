@@ -521,10 +521,12 @@ Escena (`js/fin-libro.js`, con el reproductor de la historia) que sale al pulsar
 
 1. **Fuera de su problema.** En la página, el «Problema 7.3» se ha quedado vacío: solo queda la silueta punteada de EME, con una «M» tenue. Los dos, pegados por el choque, resbalan hasta el borde de la página. «El choque sacó a EME de su problema…»
 2. **La caída.** «…y los dos cayeron del libro.» Caen dando vueltas desde el borde de la mesa.
-3. **La bandeja de la tiza.** Aterrizan en la bandeja, al pie de la pizarra (con restos de la clase a tiza y el borrador en la bandeja). «Fueron a caer en la bandeja de la tiza.» Eme, mareado: «¡Uf…!».
-4. **La tercera grieta.** EME, enfadado: «¡Vuelva a su problema!» — Eme: «¿Y tú? ¿Adónde vuelves tú?». EME se queda sin respuesta.
-5. **El borrador.** En la esquina de la pizarra, a tiza: «Al acabar la clase, borrar todo.». Los dos lo miran; el borrador, más cerca. Silencio.
-6. **El reto.** Cartel «Mundo III · La pizarra». Botón **«¡A la pizarra!»**, que lleva al mapa con el Mundo III recién abierto.
+3. **¡Boing!** «Rebotaron en una goma de borrar…»: caen encima, la goma se aplasta y salen despedidos.
+4. **¡Clonc!** «…se estrellaron contra el bote de los lápices…» (en una balda de la pared): el bote tiembla y rebotan hacia abajo.
+5. **La bandeja de la tiza.** Aterrizan en la bandeja, al pie de la pizarra (con restos de la clase a tiza y el borrador en la bandeja). «…y fueron a caer en la bandeja de la tiza.» Eme, mareado: «¡Uf…!».
+6. **La tercera grieta.** EME, enfadado: «¡Vuelva a su problema!» — Eme: «¿Y tú? ¿Adónde vuelves tú?». EME se queda sin respuesta.
+7. **El borrador.** En la esquina de la pizarra, a tiza: «Al acabar la clase, borrar todo.». Los dos lo miran; el borrador, más cerca. Silencio.
+8. **El reto.** Cartel «Mundo III · La pizarra». Botón **«¡A la pizarra!»**, que lleva al mapa con el Mundo III recién abierto.
 
 ### Mundo III · La pizarra (niveles 19 a 24): el giro
 
