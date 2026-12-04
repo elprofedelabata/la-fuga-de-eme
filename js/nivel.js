@@ -658,6 +658,54 @@ export const NIVELES = {
       { id: 'colina-arena', forma: 'colina', material: 'arena', mu: 0.6, nombre: ['Colina', 'de arena'] },
     ],
   },
+
+  // El choque: EME (M = 5,0 kg) bloquea la salida, quieto en el suelo. Eme (m = 1,0 kg) cae,
+  // un muelle lo lanza y choca con él: se quedan pegados (choque inelástico). Van a 1/6 de la
+  // velocidad y, de la energía cinética de Eme, solo les queda 1/6: cinco sextos se pierden en el
+  // choque. Después, juntos, recorren un suelo con rozamiento y tienen que pararse en la salida.
+  // Al revés se calcula bien: lo que quita el suelo → lo que traen tras el choque → seis veces
+  // más tenía Eme antes → el muelle. Aquí la masa sí cuenta (en el 17, no).
+  18: {
+    numero: 18,
+    titulo: 'El choque',
+    frase: 'EME en la salida… Habrá que apartarlo.',
+    unidades: { m: 1.0, g: 9.8, cuadrito: 0.5 },
+    enunciado: {
+      problema: '7.18',
+      texto: 'Un bloque de masa <i>m</i> = 1,0 kg parte del reposo a 3,0 m de altura, baja hasta 0,25 m y un muelle lo '
+        + 'lanza contra otro de masa <i>M</i> = 5,0 kg en reposo. Chocan y quedan unidos. ¿Qué muelle y qué superficie '
+        + 'hay que poner para que los dos se paren justo en la salida? Dato: <i>g</i> = 9,8 m/s².',
+    },
+    choque: { x: 7, M: 5.0 },  // EME espera aquí (en el llano, a 3,5 m)
+    columnas: 5,
+    trazado: 'choque',
+    suelo: 0.5,            // el llano, a 0,25 m
+    repisa: 3,             // la salida: el final del llano (la última casilla)
+    energia: 6,            // empieza donde acabó el nivel 17: a 3,0 m (29,4 J)
+    salidaX: 1.0,
+    meta: { altura: 0.5, bandera: 14.55 },   // la salida, a ras de suelo
+    // Solución única: muelle de k = 430 N/m y x = 0,7 m (105,35 J) y suelo de madera. Eme llega
+    // con 26,95 + 105,35 = 132,3 J; tras el choque les quedan 22,05 J (en 6,0 kg: 3,675 J por kilo),
+    // justo lo que quita la madera: 0,25 · 6,0 · 9,8 · 1,5 = 22,05 J. En el choque se pierden 110,25 J.
+    huecos: { 12: 'muelle', 14: 'suelo' },
+    charla: [
+      { habla: 'EME', texto: 'De aquí no pasa. Vuelva a su problema.', expr: 'gulp', rival: { expr: 'enfado' }, px: 0.9, py: 0.6 },
+      { texto: '¿Y si te empujo? Si choco contigo… ¡salimos los dos!', expr: 'win', rival: { expr: 'serio' }, px: 0.9, py: 0.6 },
+      { habla: 'EME', texto: 'Peso 5,0 kg. No me moverá.', expr: 'gulp', rival: { expr: 'serio' }, px: 0.9, py: 0.6 },
+      { texto: 'En un choque así nos quedamos pegados: m · v = (m + M) · v′. Iremos a 1/6 de mi velocidad…', expr: 'effort', rival: { expr: 'serio' }, px: 0.9, py: 0.6 },
+      { texto: '…y de mi energía cinética solo nos quedará 1/6. Necesito un muelle muy fuerte.', expr: 'gulp', rival: { expr: 'serio' }, zonas: ['pegatinas'], px: 0.2, py: 0.95 },
+      { texto: 'Juntos tenemos que pararnos justo en la salida. ¡A calcular… al revés!', expr: 'effort', rival: { expr: 'serio' }, zonas: ['meta', 'calculadora'], px: 0.95, py: 0.3 },
+    ],
+    piezas: [
+      { id: 'muelle-392', forma: 'muelle', material: 'muelle', muelle: { k: 392, x: 0.5 }, nombre: ['Muelle', 'corriente'] },
+      { id: 'muelle-430', forma: 'muelle', material: 'muelle', muelle: { k: 430, x: 0.7 }, nombre: ['Muelle', 'corriente'] },
+      { id: 'muelle-600', forma: 'muelle', material: 'muelle', muelle: { k: 600, x: 0.7 }, nombre: ['Muelle', 'corriente'] },
+      { id: 'muelle-eme-4900', forma: 'muelle', material: 'muelle', muelle: { k: 4900, x: 0.1 }, homologado: true, nombre: ['Muelle', 'homologado'] },
+      { id: 'suelo-madera', forma: 'suelo', material: 'madera', mu: 0.25, nombre: ['Suelo', 'de madera'] },
+      { id: 'suelo-asfalto', forma: 'suelo', material: 'asfalto', mu: 0.4, nombre: ['Suelo', 'de asfalto'] },
+      { id: 'suelo-arena', forma: 'suelo', material: 'arena', mu: 0.6, nombre: ['Suelo', 'de arena'] },
+    ],
+  },
 };
 
 /**

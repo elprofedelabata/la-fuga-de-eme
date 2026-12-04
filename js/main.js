@@ -553,6 +553,7 @@ function lanzar() {
   estado.sim = nuevaSimulacion(estado.rec, NIVEL);
   estado.analisis = analizar(NIVEL, estado.colocadas);
   estado.escalaE = NIVEL.energia + estado.analisis.ganancias;   // la barra, con lo que darán las escaleras
+  estado.choqueVisto = false;
   const E = NIVEL.energia, ganancias = estado.analisis.ganancias;
   $('directo-pie').textContent = ganancias
     ? `Total: sale con ${energia(E)} y ${quienDa(estado.analisis.piezas).toLowerCase()} le ${estado.analisis.piezas.filter((p) => cambioDe(p) < 0).length > 1 ? 'dan' : 'da'} ${energia(ganancias)} más.`
@@ -710,7 +711,30 @@ function mostrarResultado() {
   const entra = suma([E, ...conGanancia.map((p) => -cambioDe(p))]);   // lado izquierdo del balance
   const metaTxt = serio() ? `${aAltura(hm)} (allí, ${EP} = ${energia(hm)})` : aAltura(hm);
   let msg, ecu;
-  if (tipo === 'meta') {
+  const ch = estado.analisis.choque;
+  if (ch) {
+    // El choque: lo que trae Eme (la caída y el muelle) = lo que se pierde en el choque + lo que
+    // les quita el suelo a los dos juntos (+ lo que les sobra o les falta)
+    const k = 1 / ch.r, masa = coma(NIVEL.unidades.m + NIVEL.choque.M, 1);
+    const caida = E - ch.hc, muelle = ganancias, quedan = ch.ecDespues * k, suelo = ch.perdidasDespues * k;
+    bal.append(grupo(caida, 'ep', 'caída'));
+    conGanancia.forEach((p) => bal.append(grupo(-cambioDe(p), 'muelle', 'muelle')));
+    bal.append(grupo(ch.calor, 'calor', 'choque'));
+    ch.despues.forEach((p) => bal.append(grupo(cambioDe(p) * k, 'calor', `${MATERIALES[p.material].nombre} (los dos)`)));
+    const antes = `Eme choca con EME con ${energia(ch.ecAntes)} de ${EC}. Se quedan pegados: van a 1/6 de la velocidad y solo les queda 1/6 de esa energía, ${energia(quedan)}; en el choque se pierden ${energia(ch.calor)}.`;
+    if (tipo === 'meta') {
+      msg = `${antes} Juntos (${masa} kg), el suelo les quita justo eso y se paran en la salida. ${aLaPrimera ? '¡A la primera!' : ''}`;
+      ecu = `${suma([caida, muelle])} = ${suma([ch.calor, suelo])}`;
+    } else if (tipo === 'pasaste') {
+      const sobran = quedan - suelo;
+      bal.append(grupo(sobran, 'ec', 'sobran'));
+      msg = `${antes} El suelo solo les quita ${energia(suelo)}: les sobraban ${energia(sobran)}, cruzaron la salida y cayeron de la página.`;
+      ecu = `${suma([caida, muelle])} = ${suma([ch.calor, suelo, sobran])}`;
+    } else {
+      msg = `${antes} Pero el suelo les quita ${energia(suelo)}: se pararon antes de la salida.`;
+      ecu = `${valorE(quedan)}${u} < ${valorE(suelo)}${u}`;
+    }
+  } else if (tipo === 'meta') {
     msg = `Llega a la meta con ${energia(0)} de ${EC} y se queda justo en la bandera. ${aLaPrimera ? '¡A la primera!' : ''}`;
     gananciasGrupos();
     bal.append(grupo(hm, 'ep', 'altura meta'));
@@ -770,7 +794,9 @@ function mostrarResultado() {
   const pista = $('pista-ayuda');
   pista.hidden = !(tipo !== 'meta' && estado.fallos >= 2);
   const enMeta = serio() ? 'Eₚ en la meta' : 'altura de la meta';
-  pista.textContent = NIVEL.piezas.some((p) => p.gana != null || p.muelle)
+  pista.textContent = ch
+    ? `Pista: al revés. Lo que quita el suelo a los dos = lo que les queda tras el choque = 1/6 de lo que trae Eme.`
+    : NIVEL.piezas.some((p) => p.gana != null || p.muelle)
     ? `Pista: ${valorE(E)}${u} + ¿? (lo que tiene que dar ${quienDa(NIVEL.piezas).toLowerCase()}) = ${valorE(hm)}${u} (${enMeta})`
     : `Pista: ${valorE(E)}${u} = ${valorE(hm)}${u} (${enMeta}) + ¿? (lo que tienen que perder las piezas)`;
   // «Al mapa» (allí se ve desbloquearse el siguiente nivel). Si está superado, es el botón
@@ -1062,6 +1088,7 @@ function pintar() {
   }
 
   if (NIVEL.rival) dibujarRival(ctxEme, w);
+  if (NIVEL.choque) dibujarBloqueo(ctxEme, w);
   dibujarEme(ctxEme, pose.cx, pose.cy, pose.B, { ...pose.o, ang: pose.ang });
   if (estado.explica) dibujarExplicacion(ctxEme, w);
 
@@ -1208,6 +1235,41 @@ function dibujarExplicacion(c, w) {
   c.restore();
 }
 
+/**
+ * EME bloqueando la salida (nivel 18, el choque): espera quieto en el llano, justo delante del
+ * punto del choque. Cuando Eme llega, se quedan pegados y EME va delante, empujado. Si se pasan,
+ * cae con él por el borde de la página.
+ */
+function dibujarBloqueo(c, w) {
+  const v = vistaTablero(w);
+  const s = estado.sim;
+  const Be = v.k * 1.02, B = Be * 1.3;
+  const rec = s ? estado.rec : estado.recMontaje;
+  const separa = (Be / 2 + B / 2) / v.k;      // de centro a centro, pegados
+  const sc = sDeX(rec, NIVEL.choque.x);
+  let x, h, ang = 0, expr = 'serio', extra = {};
+  if (s?.estado === 'cayendo' && s.choque) {
+    ({ x, h } = s.caida);
+    x += separa; ang = s.caida.giro;
+    expr = 'fast'; extra = { susto: true };
+  } else {
+    const q = s?.choque ? (s.estado === 'cayendo' ? s.sChoque : s.s) + separa : sc + separa;
+    ({ x, h } = muestra(rec, Math.min(q, rec.total)));
+    if (s?.choque) {
+      const desde = s.t - s.choque.t;
+      if (s.estado === 'meta') expr = 'gulp';
+      else if (s.estado === 'parado') expr = 'serio';
+      else if (desde < 0.7) { expr = 'fast'; extra = { susto: true }; }
+      else expr = 'enfado';
+    } else if (s && s.estado === 'rodando' && sc - s.s < 4) expr = 'gulp';   // ¡ahí viene!
+  }
+  if (estado.rival?.expr) { expr = estado.rival.expr; extra = {}; }
+  const [px, py] = v.px(x, h);
+  const cx = px, cy = py - B / 2;
+  dibujarEme(c, cx, cy, B, { primo: true, expr, px: -0.7, py: 0.1, seed: 8, ang, ...extra, habla: hablaEme() });
+  estado.poseHablante = { cx, cy, B };
+}
+
 /** Lo que abre EME la boca mientras se escribe su bocadillo (0 si no habla él). */
 const hablaEme = () => (estado.hablaEme && escribiendo() ? 0.35 + 0.65 * Math.abs(Math.sin(reloj * 14)) : 0);
 
@@ -1344,7 +1406,7 @@ function fotograma(ahora) {
   if (s && paso > 0) {
     avanzar(s, estado.rec, NIVEL, paso);
     if (s.estado === 'meta') {
-      estado.fiesta ??= { t: 0, x0: muestra(estado.rec, s.s).x, x1: NIVEL.meta.bandera - 0.25 };
+      estado.fiesta ??= { t: 0, x0: muestra(estado.rec, s.s).x, x1: NIVEL.choque ? muestra(estado.rec, s.s).x : NIVEL.meta.bandera - 0.25 };
       estado.fiesta.t += paso;
     }
     comprobarResultado(paso);
@@ -1354,7 +1416,28 @@ function fotograma(ahora) {
   const pose = pintar();
 
   if (s) {
-    const e = energias(s, estado.rec);
+    let e = energias(s, estado.rec);
+    if (s.choque) {
+      // Tras el choque, la barra es de los dos juntos (en julitos de Eme: por kilo, por (m + M)/m),
+      // y el calor incluye lo que se perdió en el choque
+      const ch = s.choque, k = 1 / ch.r;
+      if (!estado.choqueVisto) {
+        estado.choqueVisto = true;
+        estado.escalaE = k * ch.hc + ch.ecAntes + ch.perdidoAntes;
+        // (los números, los de las cuentas: la simulación arrastra restos de la integración)
+        const a = estado.analisis.choque;
+        $('directo-pie').textContent = `¡Choque! Se pierden ${energia(a.calor)}. Juntos (${coma((NIVEL.unidades.m + NIVEL.choque.M), 1)} kg) les quedan ${energia(a.ecDespues / a.r)} de Ec.`;
+        if (pose) {
+          cambioJulitos(-a.calor, pose, 1);
+          particulas[particulas.length - 1].y -= pose.B * 0.9;     // (por encima de la del muelle)
+          for (let i = 0; i < 14; i++) {
+            particula(pose.cx + pose.B * 0.6, pose.cy, 'rgba(229,83,61,0.5)',
+              { forma: 'polvo', vx: (Math.random() - 0.3) * 120, vy: -40 - Math.random() * 80, vida: 0.9, lado: pose.B * 0.25 });
+          }
+        }
+      }
+      e = { ep: k * e.ep, ec: k * e.ec, calor: ch.perdidoAntes + ch.ecAntes * (1 - ch.r) + k * (s.perdido - ch.perdidoAntes), ganado: e.ganado };
+    }
     actualizarEnergia(e);
     // cada julito perdido aparece como «−1 ■» junto a Eme, repartidos a lo largo de la pieza
     for (const [c, L] of Object.entries(s.perdidoCelda)) {
@@ -1373,7 +1456,9 @@ function fotograma(ahora) {
       const n = cambioDe(p);
       if (pose && n > 0 && L >= n - 1e-6 && !estado.etiquetas[p.id]) {
         estado.etiquetas[p.id] = 1;
-        cambioJulitos(-n, pose, s.dir);
+        // (tras el choque roza la pareja: la etiqueta, lo que les quita a los dos)
+        const pareja = s.choque && !estado.analisis.choque?.antes.includes(p) ? 1 / s.choque.r : 1;
+        cambioJulitos(-n * pareja, pose, s.dir);
       }
     }
     // lo que da un muelle, también de una vez: «+19,6 J ■»

@@ -385,7 +385,7 @@ A partir de aquí, Eₚ = m·g·h con g = 9,8 y datos reales (masas, alturas, lo
 5. **«Problema de repaso»** (15). Hecho: ver «Nivel 15» más abajo. Un nivel normal con lo que ya hay (μ en cuestas y escalera mecánica). (El transportador y las piezas giratorias quedan para más adelante.)
 6. **«En reposo»** (16). Hecho: ver «Nivel 16» más abajo. Una cuesta muy suave donde, si roza demasiado, Eme se queda en reposo… como EME (primera grieta). (Los ventiladores de «La rata del margen» quedan para más adelante.)
 7. **«M contra m»** (17). Hecho: ver «Nivel 17» más abajo. EME echa una carrera y llega exactamente igual de lejos: la masa se va en las cuentas. Segunda grieta: le ha gustado deslizar, aunque no lo admite.
-8. **«El choque»** (18). Final del libro. EME bloquea la salida con su cuerpo y Eme tiene que usar un **choque** (momento lineal; en uno inelástico parte de la energía se va en calor) para apartarlo y saltar. El choque saca a EME de su problema: se queda sin sitio (tercera grieta).
+8. **«El choque»** (18). Hecho (el nivel): ver «Nivel 18» más abajo. EME bloquea la salida y Eme choca con él: se quedan pegados (choque inelástico) y salen juntos. Aquí la masa sí cuenta. La escena final del mundo, con la tercera grieta, va aparte.
 
 **Escena final del Mundo II.** Eme sale despedido del libro y aterriza en la bandeja de la tiza, al pie de la pizarra. EME, furioso, salta detrás: «¡Vuelve a tu problema!» (aunque él ya no tiene problema al que volver). Los dos ven por primera vez el borrador y la nota «Al acabar la clase, borrar todo»; EME se queda callado. Rótulo: «Mundo III · La pizarra».
 
@@ -497,6 +497,23 @@ Pieza nueva del libro (`muelle: { k, x }`, forma de hueco «muelle»): una **pla
 - **Charla de antes** (por turnos, con los bocadillos debajo de quien habla): EME: «Le reto a una carrera.» (habla de usted, siempre serio) — Eme: «¿EME? ¿Una carrera? ¿Tú y yo?» — EME: «Peso 5,0 kg; usted, 1,0. Llegaré más lejos.» Y ahí acaba: sin más explicaciones, a jugar.
 - **Salen a la vez:** desde el primer instante, EME avanza lo mismo que Eme, siempre a la misma distancia por detrás (en la salida, lo justo para no salirse del tablero).
 - **Charla de después** (`despues`: la primera vez que lo supera, antes de la hoja): «¡Hemos llegado justo al mismo sitio!» — EME: «¡Imposible! ¡Peso cinco veces más!» — «La masa se va en las cuentas, primo» — «Oye… Te ha gustado bajar, ¿eh?» — EME: «En absoluto.» (Segunda grieta. «↺ Como nuevo» del panel de desarrollo también la vuelve a poner.)
+
+### Choques
+
+Mecánica nueva del libro (`choque: { x, M }` en el nivel): EME, de masa M, espera quieto en el punto x de la pista. Cuando Eme (masa m) llega, **se quedan pegados** (choque inelástico): m · v = (m + M) · v′, así que v′ = v · m/(m + M). De la energía cinética que traía Eme solo les queda **m/(m + M)** (con m = 1,0 kg y M = 5,0 kg, un sexto); el resto se pierde en el choque (calor y deformación). Luego siguen los dos juntos.
+
+- **Motor** (`js/pista.js`): las cuentas van por kilo de lo que se mueve (en julitos de Eme). Al chocar, la energía cinética por kilo pasa a (m/(m + M))² de la de Eme y la simulación sigue con la pareja. `analizar` separa las piezas de antes y de después del choque (por su columna) y calcula igual.
+- **En pantalla:** EME, plantado delante del punto del choque; al chocar, una etiqueta con lo que se pierde, polvo y EME empujado delante de Eme (asustado y luego enfadado). La barra de energía pasa a ser la de los dos juntos (y el calor incluye el del choque); el texto de abajo dice cuánto se ha perdido y cuánto les queda. Las etiquetas de lo que quita el suelo tras el choque cuentan a los dos.
+- **Hoja de resultado:** lo que trae Eme (la caída y el muelle) = lo que se pierde en el choque + lo que les quita el suelo a los dos (+ lo que les sobra o falta), con un grupo «choque» en el balance.
+
+### Nivel 18 · «El choque»
+
+- **Datos:** sale de 3,0 m (donde acabó el 17), cae al llano (0,25 m) y un **muelle** lo lanza contra **EME (M = 5,0 kg)**, que bloquea la salida en el llano (a 3,5 m). Juntos recorren un **suelo con μ** y tienen que **pararse justo en la salida**, a ras de suelo (la última casilla, una repisa de 1,5 m: `repisa: 3`).
+- **Tablero:** 5 × 3, trazado nuevo **«choque»**: caída y todo llano hasta el borde. Huecos: el muelle (12, antes del choque) y el suelo (14, después).
+- **Piezas:** muelles de k = 392 N/m (x = 0,5 m: 49 J), 430 N/m (x = 0,7 m: 105,35 J) y 600 N/m (x = 0,7 m: 147 J), y uno homologado de EME (24,5 J); suelos de madera (μ = 0,25), asfalto (0,4) y arena (0,6).
+- **Solución única:** muelle de 430 N/m y suelo de madera. Al revés: la madera les quita 0,25 · 6,0 · 9,8 · 1,5 = 22,05 J → eso es lo que les queda tras el choque → Eme traía seis veces más, 132,3 J → la caída da 26,95 J → el muelle, 105,35 J. En el choque se pierden 110,25 J. (Rozar antes del choque apenas se notaría: el choque divide la velocidad entre 6 y la energía por kilo entre 36; por eso el rozamiento va después, sobre los dos.)
+- **Charla** (por turnos): EME: «De aquí no pasa. Vuelva a su problema.» — Eme: «¿Y si te empujo? Si choco contigo… ¡salimos los dos!» — EME: «Peso 5,0 kg. No me moverá.» — Eme explica m · v = (m + M) · v′, que irán a 1/6 de su velocidad y que solo les quedará 1/6 de su energía cinética («necesito un muelle muy fuerte») — «Juntos tenemos que pararnos justo en la salida. ¡A calcular… al revés!».
+- Pendiente: la **escena final del Mundo II** (la tercera grieta: el «Problema 7.3» vacío, la bandeja de la tiza, el borrador).
 
 ### Mundo III · La pizarra (niveles 19 a 24): el giro
 

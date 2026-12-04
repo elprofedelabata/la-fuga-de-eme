@@ -73,7 +73,7 @@ export const altoTablero = (nivel = NIVEL) => 3 * filas(nivel);
 /** Ancho del tablero en cuadritos. */
 export const anchoTablero = (nivel = NIVEL) => 3 * columnas(nivel);
 /** x donde empieza la repisa de la meta (llana y sin rozamiento hasta el precipicio). */
-export const inicioRepisa = (nivel = NIVEL) => finPista(nivel) - (nivel.bordeHoja?.repisa ?? 1.6);
+export const inicioRepisa = (nivel = NIVEL) => finPista(nivel) - (nivel.repisa ?? nivel.bordeHoja?.repisa ?? 1.6);
 /**
  * Dónde acaba la pista (el precipicio): en el borde del tablero o, si el nivel dibuja el borde
  * de la hoja (`bordeHoja: { margen, repisa }`), un poco antes, para que quepan el acantilado,
@@ -377,7 +377,24 @@ function pistaLadera(nivel) {
   return pts;
 }
 
+/**
+ * Choque (tablero de 5 columnas): una caída de la salida al suelo y todo el resto, llano, hasta
+ * el borde de la página. La salida (la meta) está a ras de suelo: es el final del llano.
+ */
+function pistaChoque(nivel) {
+  const hs = nivel.energia, suelo = nivel.suelo ?? 0.5, fin = finPista(nivel);
+  const pts = [[0, hs], [1.2, hs]];
+  for (let i = 1; i <= 36; i++) {
+    const th = (i / 36) * Math.PI / 2;
+    pts.push([1.2 + 1.8 * (1 - Math.cos(th)), suelo + (hs - suelo) * (1 - Math.sin(th))]);
+  }
+  const n = Math.round(((fin - 3) / 3) * 12);
+  for (let i = 1; i <= n; i++) pts.push([3 + ((fin - 3) * i) / n, suelo]);
+  return pts;
+}
+
 const TRAZADOS = {
+  choque: pistaChoque,
   u: pistaU, colina: pistaColina, escaleras: pistaEscaleras, travesia: pistaTravesia, larga: pistaLarga,
   ascenso: pistaAscenso, final: pistaFinal, cumbre: pistaCumbre, ladera: pistaLadera,
 };
@@ -448,6 +465,7 @@ export function sDeX(rec, x) {
 
 // ---------- resultado esperado (cuentas con julitos enteros) ----------
 export function analizar(nivel, colocadas) {
+  if (nivel.choque) return analizarChoque(nivel, colocadas);
   const piezas = [...new Set(Object.values(colocadas).filter(Boolean))];   // una doble ocupa dos huecos
   const perdidas = redondo(piezas.reduce((a, p) => a + Math.max(cambioDe(p), 0), 0));
   const ganancias = redondo(piezas.reduce((a, p) => a + Math.max(-cambioDe(p), 0), 0));
@@ -456,6 +474,47 @@ export function analizar(nivel, colocadas) {
   const atasco = buscarAtasco(nivel, colocadas);
   const tipo = atasco ? 'nollega' : llegada === 0 ? 'meta' : llegada > 0 ? 'pasaste' : 'nollega';
   return { tipo, perdidas, ganancias, llegada, piezas, atasco };
+}
+
+/**
+ * Choque inelástico (nivel 18): EME (masa M) espera quieto en el punto `choque.x`. Eme (masa m)
+ * llega, chocan y se quedan pegados: m · v = (m + M) · v′, así que v′ = v · m / (m + M). Por
+ * kilo, la energía cinética se queda en (m / (m + M))² de la que traía Eme; en total, en
+ * m / (m + M): el resto se pierde en el choque (calor y deformación). Luego siguen los dos juntos.
+ * Las cuentas van por kilo de lo que se mueve (en julitos de Eme): antes, Eme; después, la pareja.
+ */
+export const razonChoque = (nivel = NIVEL) => {
+  const m = nivel.unidades?.m ?? 1;
+  return m / (m + nivel.choque.M);
+};
+
+/** Piezas que Eme recorre antes del choque (su casilla queda antes del punto del choque). */
+function antesDelChoque(nivel, colocadas, p) {
+  const cols = columnas(nivel);
+  const cs = Object.keys(colocadas).filter((c) => colocadas[c] === p).map(Number);
+  return cs.every((c) => ((c - 1) % cols) * 3 + 3 <= nivel.choque.x + 1e-9);
+}
+
+function analizarChoque(nivel, colocadas) {
+  const piezas = [...new Set(Object.values(colocadas).filter(Boolean))];
+  const antes = piezas.filter((p) => antesDelChoque(nivel, colocadas, p));
+  const despues = piezas.filter((p) => !antes.includes(p));
+  const suma = (ps, f) => redondo(ps.reduce((a, p) => a + f(cambioDe(p)), 0));
+  const ganancias = suma(antes, (c) => Math.max(-c, 0));
+  const perdidasAntes = suma(antes, (c) => Math.max(c, 0));
+  const perdidasDespues = suma(despues, (c) => Math.max(c, 0));
+  const rec = prepararRecorrido(nivel, colocadas);
+  const hc = muestra(rec, sDeX(rec, nivel.choque.x)).h;
+  const r = razonChoque(nivel);
+  const ecAntes = redondo(nivel.energia + ganancias - perdidasAntes - hc);        // Eme, al chocar
+  const ecDespues = redondo(r * r * ecAntes);                                      // la pareja, por kilo
+  const llegada = Math.round((hc + ecDespues - perdidasDespues - nivel.meta.altura) * 1e6) / 1e6;
+  const tipo = ecAntes <= 0 ? 'nollega' : llegada === 0 ? 'meta' : llegada > 0 ? 'pasaste' : 'nollega';
+  return {
+    tipo, perdidas: redondo(perdidasAntes + perdidasDespues), ganancias, llegada, piezas, atasco: null,
+    choque: { r, hc, ecAntes, ecDespues, perdidasAntes, perdidasDespues, antes, despues,
+      calor: redondo(ecAntes * (1 - r)) },   // lo que se pierde en el choque (en julitos de Eme)
+  };
 }
 
 /**
@@ -505,13 +564,19 @@ export function nuevaSimulacion(rec, nivel) {
     estado: 'rodando',    // rodando | cayendo | meta | parado
     vueltas: 0, gracia: 1.0, caida: null,   // gracia: el empujoncito inicial
     E0: nivel.energia,
+    // el choque (nivel 18): dónde está EME y, cuando chocan, lo que se pierde en él
+    sChoque: nivel.choque ? sDeX(rec, nivel.choque.x) : null,
+    choque: null,         // { ecAntes, ecDespues, perdido, perdidoAntes, hc, r }
   };
 }
+
+/** Energía cinética (por kilo de lo que se mueve, en julitos de Eme) en un punto de altura h. */
+const cinetica = (sim, h, extra = 0) => sim.E0 + sim.ganado - h - sim.perdido - (sim.choque?.perdido ?? 0) - extra;
 
 export function energias(sim, rec) {
   const h = sim.caida ? sim.caida.h : muestra(rec, sim.s).h;
   const ep = Math.max(h, 0);
-  return { ep, ec: Math.max(sim.E0 + sim.ganado - h - sim.perdido, 0), calor: sim.perdido, ganado: sim.ganado };
+  return { ep, ec: Math.max(cinetica(sim, h), 0), calor: sim.perdido, ganado: sim.ganado };
 }
 
 export function avanzar(sim, rec, nivel, dt) {
@@ -533,7 +598,7 @@ export function avanzar(sim, rec, nivel, dt) {
     sim.t += h;
     sim.gracia -= h;
     const m = muestra(rec, sim.s);
-    const ec = sim.E0 + sim.ganado - m.h - sim.perdido;
+    const ec = cinetica(sim, m.h);
     let v = Math.sqrt(2 * G * (Math.max(ec, 0) + 0.02));
     if (rec.motor[m.i]) v = Math.max(v, V_ESCALERA);   // la escalera lo lleva
     sim.v = v;
@@ -544,7 +609,17 @@ export function avanzar(sim, rec, nivel, dt) {
       detener(sim, nivel, m);
       return;
     }
-    const ns = sim.s + sim.dir * v * h;
+    let ns = sim.s + sim.dir * v * h;
+    // El choque: al llegar a EME, se quedan pegados y la energía cinética (por kilo) se queda en
+    // r² de la que traía Eme. Sigue la pareja, desde el punto del choque.
+    if (sim.sChoque != null && !sim.choque && sim.dir === 1 && ns >= sim.sChoque) {
+      const hc = muestra(rec, sim.sChoque).h;
+      const r = razonChoque(nivel);
+      const ecAntes = Math.max(cinetica(sim, hc), 0);
+      sim.choque = { ecAntes, ecDespues: r * r * ecAntes, perdido: ecAntes * (1 - r * r), perdidoAntes: sim.perdido, hc, r, t: sim.t };
+      sim.s = sim.sChoque;
+      continue;
+    }
 
     if (ns >= rec.total) {      // cruza la repisa y se sale por el precipicio
       sim.estado = 'cayendo';
@@ -559,7 +634,7 @@ export function avanzar(sim, rec, nivel, dt) {
     }
     const dl = rec.dens[i] * Math.abs(ns - sim.s);
     const mn = muestra(rec, ns);
-    const ecn = sim.E0 + sim.ganado - mn.h - sim.perdido - dl;
+    const ecn = cinetica(sim, mn.h, dl);
 
     // Tolerancia de una centésima de julito: las cuentas del nivel son enteras, pero la
     // integración numérica deja restos minúsculos que no deben mover a Eme.
