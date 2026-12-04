@@ -6,7 +6,7 @@ import {
   columnas, filas, altoTablero, anchoTablero, inicioRepisa, cambioDe, cambioPorCasilla, huecosDe,
 } from './pista.js';
 import {
-  C, FUENTE, dibujarTablero, dibujarResaltes, dibujarBandera, dibujarMiniatura, dibujarEme, CARRIL_RIVAL,
+  C, FUENTE, dibujarTablero, dibujarResaltes, dibujarBandera, dibujarMiniatura, dibujarEme,
   vistaTablero, cuadradito, rectCelda,
 } from './dibujo.js';
 import { Fantasma } from './arrastre.js';
@@ -1031,7 +1031,7 @@ function pintar() {
     ctx.restore();
   }
 
-  if (NIVEL.rival) dibujarRival(ctxEme, w, pose);
+  if (NIVEL.rival) dibujarRival(ctxEme, w);
   dibujarEme(ctxEme, pose.cx, pose.cy, pose.B, { ...pose.o, ang: pose.ang });
   if (estado.explica) dibujarExplicacion(ctxEme, w);
 
@@ -1177,39 +1177,44 @@ function dibujarExplicacion(c, w) {
 }
 
 /**
- * EME corriendo con Eme (nivel 17, «M contra m»). Como la masa se va en las cuentas, hace
- * exactamente el mismo recorrido: va en el mismo punto de la pista, más grande y detrás de Eme.
- * Cuando Eme llega a la meta, EME se queda donde se ha parado (no celebra). Mientras desliza
- * deprisa… sonríe. Su cara y su nota en la charla las pone `estado.rival`.
+ * EME corriendo con Eme (nivel 17, «M contra m»). Como la masa se va en las cuentas, hace el
+ * mismo recorrido que Eme: va por la misma pista, a ras de suelo, justo detrás de él (algo más
+ * grande, con la cara asomando por detrás de Eme). Cuando Eme llega a la meta, EME se queda donde
+ * se ha parado (no celebra). Va serio todo el rato; deprisa, solo se le abren un poco los ojos.
+ * Su cara y su nota en la charla las pone `estado.rival`.
  */
-function dibujarRival(c, w, pose) {
+function dibujarRival(c, w) {
   const v = vistaTablero(w);
   const s = estado.sim;
-  const B = pose.B * 1.3;
+  const B = vistaTablero(w).k * 1.02 * 1.3;
+  const rec = s ? estado.rec : estado.recMontaje;
+  const detras = (B * 0.85) / v.k;                    // cuánto va por detrás, en cuadritos de pista
   let x, h, tx = 1, th = 0, ang = 0;
   let expr = 'serio', extra = {};
   if (s && s.estado === 'cayendo') {
     ({ x, h } = s.caida);
+    x -= detras;
     ang = s.caida.giro;
     expr = 'fast'; extra = { susto: true };
   } else {
-    const rec = s ? estado.rec : estado.recMontaje;
-    const m = muestra(rec, s ? s.s : sDeX(rec, NIVEL.salidaX));
+    const q = s ? s.s : sDeX(rec, NIVEL.salidaX);
+    const minimo = sDeX(rec, B / 2 / v.k + 0.05);      // (en la salida, sin salirse del tablero)
+    // (al llegar a la meta se para justo donde se ha parado Eme, en la repisa: «al mismo sitio»;
+    // Eme sigue a saltitos hasta la bandera)
+    const m = muestra(rec, s?.estado === 'meta' ? q : Math.max(minimo, q - detras));
     ({ x, h, tx, th } = m);
-    if (s?.estado === 'meta') { expr = 'gulp'; tx = 1; th = 0; }
-    else if (s?.estado === 'parado') expr = 'bored';
-    else if (s && s.v > 2.2) expr = 'win';          // ¡sonríe! (segunda grieta)
+    if (s?.estado === 'meta') {       // derecho, al principio de la repisa
+      expr = 'gulp';
+      x = Math.max(x, inicioRepisa() + 0.2); h = NIVEL.meta.altura; tx = 1; th = 0;
+    }
+    else if (s && s.estado === 'rodando' && s.v > 2.2) { expr = 'idle'; extra = { lid: 0 }; }   // un leve cambio: abre los ojos
   }
-  if (estado.rival?.expr) expr = estado.rival.expr;
+  if (estado.rival?.expr) { expr = estado.rival.expr; extra = {}; }
   const [px, py] = v.px(x, h);
   const tl = Math.hypot(tx, th) || 1;
   const ux = tx / tl, uy = -th / tl, nx = uy, ny = -ux;
-  const dir = s?.dir ?? 1;
-  // va por su carril (la pista desplazada CARRIL_RIVAL hacia fuera), un poco por detrás de Eme:
-  // así se le ve la cara por encima de él
-  const sep = CARRIL_RIVAL * v.k + B / 2, atras = B * 0.3;
-  const cx = px + nx * sep - ux * dir * atras, cy = py + ny * sep - uy * dir * atras;
-  dibujarEme(c, cx, cy, B, { primo: true, expr, px: dir * 0.6, py: 0.1, seed: 8, ang: ang + Math.atan2(uy, ux), ...extra });
+  const cx = px + nx * B / 2, cy = py + ny * B / 2;
+  dibujarEme(c, cx, cy, B, { primo: true, expr, px: 0.6, py: 0.1, seed: 8, ang: ang + Math.atan2(uy, ux), ...extra });
   // su nota, encima de la cabeza
   const nota = estado.rival?.nota;
   if (nota) {
@@ -1218,7 +1223,7 @@ function dibujarRival(c, w, pose) {
     c.font = `${tam}px ${FUENTE}`;
     c.textAlign = 'center'; c.textBaseline = 'middle';
     const ancho = c.measureText(nota).width;
-    const xt = Math.max(ancho / 2 + 4, Math.min(w - ancho / 2 - 4, cx)), yt = cy - B * 0.78;
+    const xt = Math.max(ancho / 2 + 4, Math.min(w - ancho / 2 - 4, cx)), yt = cy - B * 0.85;
     c.lineJoin = 'round'; c.lineWidth = 5; c.strokeStyle = 'rgba(255,254,249,0.95)';
     c.strokeText(nota, xt, yt);
     c.fillStyle = '#B4503F';

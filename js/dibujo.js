@@ -284,9 +284,6 @@ export function dibujarTablero(ctx, W, nivel, colocadas) {
   }
   cerrar();
 
-  // el carril de EME cuando corre con Eme (nivel 17): una pista paralela, un poco por encima
-  if (nivel.rival) carrilRival(ctx, v, pista, nivel);
-
   // escaleras mecánicas colocadas: pasamanos por encima de los escalones; muelles: el resorte
   for (const [cs, p] of Object.entries(colocadas)) {
     if (p?.material === 'escalera') pasamanos(ctx, v, pista, celdas, Number(cs));
@@ -370,30 +367,6 @@ function resorte(ctx, v, pista, celdas, celda, p) {
   ctx.fillRect(tx0, ty0, tx1 - tx0, ty1 - ty0); ctx.strokeRect(tx0, ty0, tx1 - tx0, ty1 - ty0);
   const [qx0, qy0] = v.px(xa - 0.1, h + 0.04), [qx1, qy1] = v.px(xb + 0.1, h - 0.12);
   ctx.fillRect(qx0, qy0, qx1 - qx0, qy1 - qy0); ctx.strokeRect(qx0, qy0, qx1 - qx0, qy1 - qy0);
-  ctx.restore();
-}
-
-/** Separación (en cuadritos) entre la pista de Eme y el carril de EME, que va «por detrás». */
-export const CARRIL_RIVAL = 0.7;
-
-/** El carril de EME: la pista desplazada hacia fuera del terreno, en discontinua, hasta la repisa. */
-function carrilRival(ctx, v, pista, nivel) {
-  const fin = inicioRepisa(nivel) + 0.6;
-  const pts = [];
-  for (let i = 0; i < pista.length; i++) {
-    const [x, h] = pista[i];
-    if (x > fin) break;
-    const a = pista[Math.max(0, i - 1)], b = pista[Math.min(pista.length - 1, i + 1)];
-    const tx = b[0] - a[0], th = b[1] - a[1], l = Math.hypot(tx, th) || 1;
-    pts.push(v.px(x - (th / l) * CARRIL_RIVAL, h + (tx / l) * CARRIL_RIVAL));
-  }
-  ctx.save();
-  ctx.setLineDash([6, 5]);
-  ctx.strokeStyle = 'rgba(147,57,44,0.55)';
-  ctx.lineWidth = 1.8;
-  ctx.lineCap = 'round';
-  trazar(ctx, pts);
-  ctx.stroke();
   ctx.restore();
 }
 

@@ -604,7 +604,8 @@ export const NIVELES = {
   // «M contra m»: EME (M = 5,0 kg) echa una carrera a Eme (m = 1,0 kg) por la misma pista. Solo
   // hay gravedad y rozamiento (sin muelles ni escaleras, que dan julios fijos y ahí la masa sí
   // contaría): m · g · h y μ · m · g · d llevan la misma m, así que EME hace exactamente el mismo
-  // recorrido y se para en el mismo sitio. Segunda grieta: mientras desliza deprisa, EME sonríe.
+  // recorrido y se para en el mismo sitio. Segunda grieta: le ha gustado deslizar (aunque no lo
+  // admite: va serio, solo se le abren un poco los ojos).
   17: {
     numero: 17,
     titulo: 'M contra m',
@@ -629,15 +630,15 @@ export const NIVELES = {
     // (μ = 0,4: 5,88 J). Para EME, todo por 5: sale con 220,5 J y pierde 73,5 J… y llega igual.
     huecos: { 17: 'suelo', 18: 'suelo', 19: 'colina' },
     charla: [
-      { texto: '¿EME? ¿Qué haces en mi salida?', expr: 'gulp', rival: { expr: 'serio', nota: 'Una carrera, primo.' }, debajo: 7.6, px: -0.9, py: 0.2 },
+      { texto: '¿EME? ¿Qué haces en mi salida?', expr: 'gulp', rival: { expr: 'serio', nota: 'Le reto a una carrera.' }, debajo: 7.6, px: -0.9, py: 0.2 },
       { texto: 'Pesa cinco veces más que yo… ¿Llegará más lejos?', expr: 'gulp', rival: { expr: 'enfado', nota: 'Peso 5,0 kg. Llegaré más lejos.' }, debajo: 7.6, px: -0.9, py: 0.2 },
       { texto: 'Bueno. Yo, a lo mío: pararme en la bandera, a 3,0 m. Con lo que roza cada pieza.', expr: 'effort', rival: { expr: 'serio' }, zonas: ['huecos', 'meta', 'calculadora'], debajo: 7.6, px: 0.95, py: 0.3 },
     ],
-    // La primera vez que lo supera: EME no se lo cree… y Eme le pilla sonriendo
+    // La primera vez que lo supera: EME no se lo cree… y Eme le pilla disfrutando
     despues: [
       { texto: '¡Hemos llegado justo al mismo sitio!', expr: 'win', rival: { expr: 'enfado', nota: '¡Imposible! ¡Peso cinco veces más!' }, debajo: 5.2, px: -0.9, py: 0.1 },
       { texto: 'La masa se va en las cuentas, primo: en m\u00a0·\u00a0g\u00a0·\u00a0h y en μ\u00a0·\u00a0m\u00a0·\u00a0g\u00a0·\u00a0d va la misma m.', rival: { expr: 'gulp' }, debajo: 5.2, px: -0.9, py: 0.1 },
-      { texto: 'Oye… ¿Has sonreído al bajar?', expr: 'gulp', rival: { expr: 'serio', nota: 'Yo no sonrío.' }, debajo: 5.2, px: -0.9, py: 0.1 },
+      { texto: 'Oye… Te ha gustado bajar, ¿eh?', expr: 'win', rival: { expr: 'serio', nota: 'En absoluto.' }, debajo: 5.2, px: -0.9, py: 0.1 },
     ],
     piezas: [
       { id: 'suelo-hielo', forma: 'suelo', material: 'hielo', mu: 0, nombre: ['Suelo', 'de hielo'] },
